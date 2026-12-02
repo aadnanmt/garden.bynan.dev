@@ -23,7 +23,6 @@ Live: https://root.nanoolabs.dev
 - imood mood (1h cache)
 - Dark mode (OLED black, Nanoo design tokens)
 - RSS feed (blog + projects)
-- Footer last-commit time
 - Time-based greeting on the homepage (visitor local time)
 
 ## Commands

@@ -3,11 +3,9 @@ import Container from '@components/Container.astro'
 import { SITE, LICENSE } from '@consts'
 import BackToTop from '@components/BackToTop.astro'
 import Link from '@components/Link.astro'
-import { lastCommitDate, timeAgo } from '@lib/utils'
 const currentYear = new Date().getFullYear()
 const gitHash = import.meta.env.GIT_HASH
 const repoUrl = SITE.REPO
-const lastActive = lastCommitDate()
 ---
 
 <footer>
@@ -22,31 +20,21 @@ const lastActive = lastCommitDate()
       <div class="flex flex-wrap items-center gap-2">
         &copy; {currentYear}
         {SITE.NAME}
-        <span class="text-mute-light dark:text-mute-dark">|</span>
-        <span class="text-mute-light dark:text-mute-dark flex items-center gap-1 font-mono">
-          {
-            lastActive && (
-              <span title={lastActive.toISOString()}>Updated {timeAgo(lastActive)}</span>
-            )
-          }
-          {
-            lastActive && gitHash && gitHash !== 'unknown' && (
+        {
+          gitHash && gitHash !== 'unknown' && (
+            <>
               <span class="text-mute-light dark:text-mute-dark">|</span>
-            )
-          }
-          {
-            gitHash && gitHash !== 'unknown' && (
               <Link
                 href={`${repoUrl}/commit/${gitHash}`}
                 external
                 underline={false}
-                class="hover:text-accent"
+                class="hover:text-accent font-mono"
               >
                 {gitHash}
               </Link>
-            )
-          }
-        </span>
+            </>
+          )
+        }
       </div>
 
       <div class="flex flex-wrap items-center gap-2">

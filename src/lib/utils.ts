@@ -20,16 +20,6 @@ export function gitDate(filePath: string) {
   }
 }
 
-export function lastCommitDate() {
-  try {
-    const ts = import.meta.env.LAST_ACTIVE_TIMESTAMP
-    const timestamp = parseInt(ts, 10)
-    return timestamp ? new Date(timestamp * 1000) : null
-  } catch {
-    return null
-  }
-}
-
 export function timeAgo(date: Date) {
   const seconds = Math.floor((Date.now() - date.getTime()) / 1000)
   if (seconds < 60) return 'just now'

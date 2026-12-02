@@ -18,25 +18,21 @@ if (isProd) {
   adapter = cloudflare()
 }
 
-// get last commit timestamp and hash at build time (works in dev, local build, CF)
-function getLastCommitInfo(): { timestamp: string; hash: string } {
+// get last commit hash at build time (works in dev, local build, CF)
+function getGitHash(): string {
   try {
     let commitRef = 'HEAD'
     // CF_PAGES=1 → CF set CF_PAGES_COMMIT_SHA, use that specific commit
     if (process.env.CF_PAGES === '1' && process.env.CF_PAGES_COMMIT_SHA) {
       commitRef = process.env.CF_PAGES_COMMIT_SHA
     }
-    const timestamp = execFileSync('git', ['log', '-1', '--format=%ct', commitRef])
-      .toString()
-      .trim()
-    const hash = execFileSync('git', ['log', '-1', '--format=%h', commitRef]).toString().trim()
-    return { timestamp, hash }
+    return execFileSync('git', ['log', '-1', '--format=%h', commitRef]).toString().trim()
   } catch {
-    return { timestamp: '', hash: 'unknown' }
+    return 'unknown'
   }
 }
 
-const { timestamp: lastActiveTimestamp, hash: gitHash } = getLastCommitInfo()
+const gitHash = getGitHash()
 
 export default defineConfig({
   site: SITE.URL,
@@ -67,7 +63,6 @@ export default defineConfig({
     plugins: [tailwindcss()],
     define: {
       'import.meta.env.GIT_HASH': JSON.stringify(gitHash),
-      'import.meta.env.LAST_ACTIVE_TIMESTAMP': JSON.stringify(lastActiveTimestamp),
     },
   },
   redirects: {
