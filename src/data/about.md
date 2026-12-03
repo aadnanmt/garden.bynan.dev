@@ -2,7 +2,7 @@
 
 ## Me
 
-Yoo, my fullname is **Adnan** (He/His). So, you guys got a few options on what to call me **Adnan**, **Nan**, or **Nanas**, take your pick. Currently i'm grinding to be *fullstack but devops leaning.*
+Yoo, my name is **Adnan** (He/His). So, you got a few options on what to call me **Adnan**, **Nan**, or **Nanas**, take your pick. Currently i'm grinding to be *fullstack but devops leaning.*
 
 anyways, i write a lot about **Linux and JS/TS** so you'll see a lot of my thoughts on that on this site.
 
