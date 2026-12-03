@@ -1,11 +1,11 @@
 ---
 import { getCollection } from 'astro:content'
-import PageLayout from '@layouts/PageLayout.astro'
-import Container from '@components/Container.astro'
 import BackToPrev from '@components/BackToPrev.astro'
-import PageTitle from '@components/PageTitle.astro'
+import Container from '@components/Container.astro'
 import PageIntro from '@components/PageIntro.astro'
+import PageTitle from '@components/PageTitle.astro'
 import { NOTES } from '@consts'
+import PageLayout from '@layouts/PageLayout.astro'
 import { getPublishedEntries, groupByDate } from '@lib/content'
 
 const notes = getPublishedEntries(await getCollection('notes'))
@@ -19,36 +19,34 @@ const grouped = groupByDate(notes)
       <PageTitle title={NOTES.TITLE} />
       <PageIntro intro={NOTES.INTRO!} />
       <div>
-        {
-          Object.entries(grouped).map(([date, dayNotes]) => (
-            <section class="border-border-light border-b py-6 last:border-0">
-              <time
-                class="text-body-light dark:text-body-dark font-mono text-sm font-semibold whitespace-nowrap"
-                datetime={date}
-              >
-                {date}
-              </time>
-              <div class="mt-3 space-y-4">
-                {dayNotes.map(async (note) => {
-                  const { Content } = await note.render()
-                  return (
-                    <article class="flex flex-col gap-1 sm:flex-row sm:gap-3">
-                      <div class="flex items-baseline gap-2 sm:w-16 sm:shrink-0 sm:pt-1">
-                        <span class="text-mute-light dark:text-mute-dark font-mono text-xs">
-                          {String(dayNotes.indexOf(note) + 1).padStart(2, '0')}
-                        </span>
-                        <span aria-hidden="true">{note.data.mood ?? ''}</span>
-                      </div>
-                      <div class="min-w-0">
-                        <Content />
-                      </div>
-                    </article>
-                  )
-                })}
-              </div>
-            </section>
-          ))
-        }
+        {Object.entries(grouped).map(([date, dayNotes]) => (
+          <section class="border-b border-border-light py-6 last:border-0">
+            <time
+              class="font-mono text-sm font-semibold whitespace-nowrap text-body-light dark:text-body-dark"
+              datetime={date}
+            >
+              {date}
+            </time>
+            <div class="mt-3 space-y-4">
+              {dayNotes.map(async (note) => {
+                const { Content } = await note.render()
+                return (
+                  <article class="flex flex-col gap-1 sm:flex-row sm:gap-3">
+                    <div class="flex items-baseline gap-2 sm:w-16 sm:shrink-0 sm:pt-1">
+                      <span class="font-mono text-xs text-mute-light dark:text-mute-dark">
+                        {String(dayNotes.indexOf(note) + 1).padStart(2, '0')}
+                      </span>
+                      <span aria-hidden="true">{note.data.mood ?? ''}</span>
+                    </div>
+                    <div class="min-w-0">
+                      <Content />
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+          </section>
+        ))}
       </div>
     </div>
   </Container>

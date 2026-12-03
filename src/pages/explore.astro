@@ -1,13 +1,13 @@
 ---
-import PageLayout from '@layouts/PageLayout.astro'
-import Container from '@components/Container.astro'
 import BackToPrev from '@components/BackToPrev.astro'
-import { IconArrowRight } from '@lib/icon'
-import PageTitle from '@components/PageTitle.astro'
+import Container from '@components/Container.astro'
 import PageIntro from '@components/PageIntro.astro'
+import PageTitle from '@components/PageTitle.astro'
 import SectionTitle from '@components/SectionTitle.astro'
 import { EXPLORE } from '@consts'
 import { EXPLORE_PAGES, MAIN_PAGES } from '@data/pages'
+import PageLayout from '@layouts/PageLayout.astro'
+import { IconArrowRight } from '@lib/icon'
 
 const GROUPS: { key: 'content' | 'live' | 'identity'; label: string }[] = [
   { key: 'content', label: 'Garden' },
@@ -23,37 +23,35 @@ const GROUPS: { key: 'content' | 'live' | 'identity'; label: string }[] = [
       <PageTitle title={EXPLORE.TITLE} />
       <PageIntro intro={EXPLORE.INTRO!} />
       <div class="space-y-12">
-        {
-          GROUPS.map(({ key, label }) => (
-            <section class="space-y-6">
-              <h2 class="border-accent text-ink-light dark:text-ink-dark flex items-center gap-2 border-l-2 py-1 pl-4 font-semibold">
-                <span>{label}</span>
-              </h2>
-              <ul class="flex flex-col space-y-4">
-                {[...EXPLORE_PAGES, ...MAIN_PAGES]
-                  .filter((page) => page.group === key)
-                  .map((page) => (
-                    <li>
-                      <a
-                        href={page.href}
-                        class="group hover:border-accent/40 dark:hover:border-accent/40 active:border-accent/40 dark:active:border-accent/40 border-border-light focus-visible:border-accent/40 dark:focus-visible:border-accent/40 relative flex flex-nowrap rounded-md border px-4 py-3.5 pr-10 transition-colors"
-                      >
-                        <div class="flex flex-1 flex-col gap-1 space-y-1 truncate">
-                          <SectionTitle title={page.name} />
-                          <div class="text-mute-light dark:text-mute-dark truncate text-sm">
-                            {page.desc}
-                          </div>
+        {GROUPS.map(({ key, label }) => (
+          <section class="space-y-6">
+            <h2 class="flex items-center gap-2 border-l-2 border-accent py-1 pl-4 font-semibold text-ink-light dark:text-ink-dark">
+              <span>{label}</span>
+            </h2>
+            <ul class="flex flex-col space-y-4">
+              {[...EXPLORE_PAGES, ...MAIN_PAGES]
+                .filter((page) => page.group === key)
+                .map((page) => (
+                  <li>
+                    <a
+                      href={page.href}
+                      class="group relative flex flex-nowrap rounded-md border border-border-light px-4 py-3.5 pr-10 transition-colors hover:border-accent/40 focus-visible:border-accent/40 active:border-accent/40 dark:hover:border-accent/40 dark:focus-visible:border-accent/40 dark:active:border-accent/40"
+                    >
+                      <div class="flex flex-1 flex-col gap-1 space-y-1 truncate">
+                        <SectionTitle title={page.name} />
+                        <div class="truncate text-sm text-mute-light dark:text-mute-dark">
+                          {page.desc}
                         </div>
-                        <span class="group-hover:stroke-accent dark:group-hover:stroke-accent group-active:stroke-accent dark:group-active:stroke-accent absolute top-1/2 right-2 size-4 -translate-y-1/2 fill-none stroke-current stroke-2">
-                          <Fragment set:html={IconArrowRight} />
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-              </ul>
-            </section>
-          ))
-        }
+                      </div>
+                      <span class="absolute top-1/2 right-2 size-4 -translate-y-1/2 fill-none stroke-current stroke-2 group-hover:stroke-accent group-active:stroke-accent dark:group-hover:stroke-accent dark:group-active:stroke-accent">
+                        <Fragment set:html={IconArrowRight} />
+                      </span>
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        ))}
       </div>
     </div>
   </Container>

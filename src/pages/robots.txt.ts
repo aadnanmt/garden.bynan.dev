@@ -1,5 +1,5 @@
-import type { APIRoute } from 'astro'
 import { SITE } from '@consts'
+import type { APIRoute } from 'astro'
 
 // build time only
 // Astro calls GET at build,

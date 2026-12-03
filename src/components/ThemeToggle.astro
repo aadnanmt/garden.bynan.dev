@@ -1,34 +1,35 @@
 ---
-import { IconSun, IconMoon } from '@lib/icon'
+import { IconMoon, IconSun } from '@lib/icon'
 ---
 
 <button
+  type="button"
   id="theme-toggle"
-  class="hover:border-accent/50 dark:hover:border-accent/50 border-border-light bg-canvas-soft-light/50 hover:bg-canvas-soft-light dark:bg-canvas-soft-dark/50 dark:hover:bg-canvas-soft-dark fixed right-6 bottom-6 z-50 flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-md"
+  class="fixed right-6 bottom-6 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-border-light bg-canvas-soft-light/50 backdrop-blur-md hover:border-accent/50 hover:bg-canvas-soft-light dark:bg-canvas-soft-dark/50 dark:hover:border-accent/50 dark:hover:bg-canvas-soft-dark"
   aria-label="Toggle theme"
 >
   <!-- Sun icon -->
-  <span id="sun-icon" class="text-primary hidden dark:block"><Fragment set:html={IconSun} /></span>
+  <span id="sun-icon" class="hidden text-primary dark:block"><Fragment set:html={IconSun} /></span>
   <!-- Moon icon -->
-  <span id="moon-icon" class="text-primary-soft-light block dark:hidden"
+  <span id="moon-icon" class="block text-primary-soft-light dark:hidden"
     ><Fragment set:html={IconMoon} /></span
   >
 </button>
 
 <script is:inline>
-  function toggleTheme() {
-    const element = document.documentElement
-    const newTheme = element.dataset.theme === 'dark' ? 'light' : 'dark'
+function toggleTheme() {
+  const element = document.documentElement
+  const newTheme = element.dataset.theme === 'dark' ? 'light' : 'dark'
 
-    localStorage.setItem('theme', newTheme)
-    window.applyTheme()
-  }
+  localStorage.setItem('theme', newTheme)
+  window.applyTheme()
+}
 
-  function setupThemeToggle() {
-    const button = document.getElementById('theme-toggle')
-    button?.addEventListener('click', toggleTheme)
-  }
+function setupThemeToggle() {
+  const button = document.getElementById('theme-toggle')
+  button?.addEventListener('click', toggleTheme)
+}
 
-  setupThemeToggle()
-  document.addEventListener('astro:after-swap', setupThemeToggle)
+setupThemeToggle()
+document.addEventListener('astro:after-swap', setupThemeToggle)
 </script>

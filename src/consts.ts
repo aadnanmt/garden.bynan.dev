@@ -1,4 +1,4 @@
-import type { Site, Metadata, Social } from '@types'
+import type { Metadata, Site, Social } from '@types'
 
 export const SITE: Site = {
   NAME: 'NaN',

@@ -1,13 +1,13 @@
 ---
 import { getCollection } from 'astro:content'
-import PageLayout from '@layouts/PageLayout.astro'
-import Container from '@components/Container.astro'
 import ArrowCard from '@components/ArrowCard.astro'
-import { PROJECTS } from '@consts'
 import BackToPrev from '@components/BackToPrev.astro'
-import PageTitle from '@components/PageTitle.astro'
+import Container from '@components/Container.astro'
 import PageIntro from '@components/PageIntro.astro'
-import { getPublishedEntries, filterByCategory } from '@lib/content'
+import PageTitle from '@components/PageTitle.astro'
+import { PROJECTS } from '@consts'
+import PageLayout from '@layouts/PageLayout.astro'
+import { filterByCategory, getPublishedEntries } from '@lib/content'
 
 const allProjects = getPublishedEntries(await getCollection('projects'))
 
@@ -21,29 +21,25 @@ const personalProjects = filterByCategory(allProjects, 'personal')
       <BackToPrev> Back to home </BackToPrev>
       <PageTitle title={PROJECTS.TITLE} />
       <PageIntro intro={PROJECTS.INTRO!} />
-      {
-        nanooProjects.length > 0 && (
-          <>
-            <h2 class="text-ink-light dark:text-ink-dark mt-12 font-semibold">Nanoo</h2>
-            <ul class="flex flex-col gap-3">
-              {nanooProjects.map((project) => (
-                <li>
-                  <ArrowCard entry={project} />
-                </li>
-              ))}
-            </ul>
-          </>
-        )
-      }
-      <h2 class="text-ink-light dark:text-ink-dark mt-12 font-semibold">Personal</h2>
+      {nanooProjects.length > 0 && (
+        <>
+          <h2 class="mt-12 font-semibold text-ink-light dark:text-ink-dark">Nanoo</h2>
+          <ul class="flex flex-col gap-3">
+            {nanooProjects.map((project) => (
+              <li>
+                <ArrowCard entry={project} />
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <h2 class="mt-12 font-semibold text-ink-light dark:text-ink-dark">Personal</h2>
       <ul class="flex flex-col gap-3">
-        {
-          personalProjects.map((project) => (
-            <li>
-              <ArrowCard entry={project} />
-            </li>
-          ))
-        }
+        {personalProjects.map((project) => (
+          <li>
+            <ArrowCard entry={project} />
+          </li>
+        ))}
       </ul>
     </div>
   </Container>

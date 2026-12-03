@@ -1,13 +1,14 @@
 ---
 export const prerender = true
-import { getCollection, type CollectionEntry } from 'astro:content'
-import PageLayout from '@layouts/PageLayout.astro'
+
+import { type CollectionEntry, getCollection } from 'astro:content'
+import BackToPrev from '@components/BackToPrev.astro'
 import Container from '@components/Container.astro'
 import FormattedDate from '@components/FormattedDate.astro'
-import { readingTime, gitDate } from '@lib/utils'
-import BackToPrev from '@components/BackToPrev.astro'
-import { SITE, LICENSE, PROJECT_STATUS } from '@consts'
 import Link from '@components/Link.astro'
+import { LICENSE, PROJECT_STATUS, SITE } from '@consts'
+import PageLayout from '@layouts/PageLayout.astro'
+import { gitDate, readingTime } from '@lib/utils'
 
 type Entry = CollectionEntry<'blog'> | CollectionEntry<'projects'> | CollectionEntry<'commands'>
 
@@ -67,93 +68,85 @@ const hasDemoLinks = hasDemo && !!(entry.data.demoURL || entry.data.repoURL)
 <PageLayout title={entry.data.title} description={entry.data.description} image={ogImage}>
   <Container>
     <div>
-      <BackToPrev href={`/${collection}`}>
-        {' '}Back to {collection}{' '}
-      </BackToPrev>
+      <BackToPrev href={`/${collection}`}> {' '}Back to {collection}{' '} </BackToPrev>
     </div>
     <div class="my-10 space-y-1">
       <div class="flex flex-wrap items-center gap-1.5">
-        {
-          hasDate ? (
-            <>
-              <div class="font-base text-sm">
-                <FormattedDate date={entry.data.date} />
-              </div>
-              <>
-                &bull;
-                <div class="font-base text-sm">{readingTime(entry.body)}</div>
-              </>
-            </>
-          ) : (
+        {hasDate ? (
+          <>
             <div class="font-base text-sm">
-              Category: <span class="text-primary font-semibold">{entry.data.category}</span>
+              <FormattedDate date={entry.data.date} />
             </div>
-          )
-        }
-        {
-          lastUpdated && (
             <>
               &bull;
-              <div class="font-base text-mute-light dark:text-mute-dark text-sm italic">
-                Last updated: <FormattedDate date={lastUpdated} />
-              </div>
+              <div class="font-base text-sm">{readingTime(entry.body)}</div>
             </>
-          )
-        }
+          </>
+        ) : (
+          <div class="font-base text-sm">
+            Category: <span class="font-semibold text-primary">{entry.data.category}</span>
+          </div>
+        )}
+        {lastUpdated && (
+          <>
+            &bull;
+            <div class="font-base text-sm text-mute-light italic dark:text-mute-dark">
+              Last updated: <FormattedDate date={lastUpdated} />
+            </div>
+          </>
+        )}
       </div>
       <h1
-        class={`font-semibold text-ink-light dark:text-ink-dark${bigTitle ? ' text-3xl' : ' text-2xl'}`}
+        class={`font-semibold text-ink-light dark:text-ink-dark${bigTitle ? 'text-3xl' : 'text-2xl'}`}
       >
         {entry.data.title}
       </h1>
-      {
-        (projectStatus || (entry.data.tags && entry.data.tags.length > 0) || hasDemoLinks) && (
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1">
-            <div class="flex flex-wrap items-center gap-1.5">
-              {projectStatus && (
-                <span class="text-body-light border-border-light rounded-md border px-2 py-0.5 font-mono text-xs">
-                  {PROJECT_STATUS[projectStatus]} {projectStatus}
+      {(projectStatus || (entry.data.tags && entry.data.tags.length > 0) || hasDemoLinks) && (
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1">
+          <div class="flex flex-wrap items-center gap-1.5">
+            {projectStatus && (
+              <span class="rounded-md border border-border-light px-2 py-0.5 font-mono text-xs text-body-light">
+                {PROJECT_STATUS[projectStatus]} {projectStatus}
+              </span>
+            )}
+            {entry.data.tags &&
+              entry.data.tags.map((tag) => (
+                <span class="rounded-md border border-border-light px-2 py-0.5 font-mono text-xs text-body-light">
+                  {tag}
+                </span>
+              ))}
+          </div>
+          {hasDemoLinks && (
+            <nav class="flex items-center gap-4">
+              {entry.data.demoURL && (
+                <span class="rounded-md border border-accent px-2 py-0.5 font-mono text-xs text-accent-soft-light hover:border-accent/40 dark:text-accent">
+                  <Link href={entry.data.demoURL} external underline={false}>
+                    demo
+                  </Link>
                 </span>
               )}
-              {entry.data.tags &&
-                entry.data.tags.map((tag) => (
-                  <span class="text-body-light border-border-light rounded-md border px-2 py-0.5 font-mono text-xs">
-                    {tag}
-                  </span>
-                ))}
-            </div>
-            {hasDemoLinks && (
-              <nav class="flex items-center gap-4">
-                {entry.data.demoURL && (
-                  <span class="text-accent-soft-light dark:text-accent border-accent hover:border-accent/40 rounded-md border px-2 py-0.5 font-mono text-xs">
-                    <Link href={entry.data.demoURL} external underline={false}>
-                      demo
-                    </Link>
-                  </span>
-                )}
-                {entry.data.repoURL && (
-                  <span class="text-accent-soft-light dark:text-accent border-accent hover:border-accent/40 rounded-md border px-2 py-0.5 font-mono text-xs">
-                    <Link href={entry.data.repoURL} external underline={false}>
-                      repo
-                    </Link>
-                  </span>
-                )}
-              </nav>
-            )}
-          </div>
-        )
-      }
+              {entry.data.repoURL && (
+                <span class="rounded-md border border-accent px-2 py-0.5 font-mono text-xs text-accent-soft-light hover:border-accent/40 dark:text-accent">
+                  <Link href={entry.data.repoURL} external underline={false}>
+                    repo
+                  </Link>
+                </span>
+              )}
+            </nav>
+          )}
+        </div>
+      )}
     </div>
-    <article class={`${useProse ? ' prose prose-neutral max-w-none dark:prose-invert' : ''}`}>
+    <article class={`${useProse ? 'prose prose-neutral dark:prose-invert max-w-none' : ''}`}>
       <Content />
     </article>
-    <div class="border-border-light mt-24 border-t pt-10">
-      <p class="text-mute-light dark:text-mute-dark text-sm">
+    <div class="mt-24 border-t border-border-light pt-10">
+      <p class="text-sm text-mute-light dark:text-mute-dark">
         This content is licensed under
         <Link href={LICENSE.URL} external class="decoration-accent/50">
           {LICENSE.NAME}
         </Link>
-        .<span class="text-mute-light dark:text-mute-dark mx-1">|</span>
+        .<span class="mx-1 text-mute-light dark:text-mute-dark">|</span>
         <Link
           href={`${SITE.REPO}/edit/main/src/content/${collection}/${entry.id}`}
           external

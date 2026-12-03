@@ -1,13 +1,13 @@
 ---
-import PageLayout from '@layouts/PageLayout.astro'
-import Container from '@components/Container.astro'
 import BackToPrev from '@components/BackToPrev.astro'
+import Container from '@components/Container.astro'
 import Link from '@components/Link.astro'
-import TimeStatus from '@components/TimeStatus.astro'
-import { SITE, SOCIALS, CONTACT } from '@consts'
-import { getIcon, IconEmail } from '@lib/icon'
 import PageTitle from '@components/PageTitle.astro'
 import SectionTitle from '@components/SectionTitle.astro'
+import TimeStatus from '@components/TimeStatus.astro'
+import { CONTACT, SITE, SOCIALS } from '@consts'
+import PageLayout from '@layouts/PageLayout.astro'
+import { getIcon, IconEmail } from '@lib/icon'
 ---
 
 <PageLayout title={CONTACT.TITLE} description={CONTACT.DESCRIPTION}>
@@ -15,23 +15,21 @@ import SectionTitle from '@components/SectionTitle.astro'
     <div class="space-y-10">
       <BackToPrev href="/explore"> Back to explore </BackToPrev>
       <PageTitle title={CONTACT.TITLE} />
-      {
-        CONTACT.INTRO!.map((paragraph) => (
-          <p class="text-mute-light dark:text-mute-dark text-md">{paragraph}</p>
-        ))
-      }
+      {CONTACT.INTRO!.map((paragraph) => (
+        <p class="text-md text-mute-light dark:text-mute-dark">{paragraph}</p>
+      ))}
       <div>
         <TimeStatus />
       </div>
       <div class="space-y-12">
         <section class="space-y-4">
           <SectionTitle title="Professional Inquiries" />
-          <p class="text-mute-light dark:text-mute-dark text-sm">
+          <p class="text-sm text-mute-light dark:text-mute-dark">
             For technical discussions or proposals. Shoot me an email
           </p>
           <div class="flex items-center gap-2">
             <div
-              class="fill-mute-light dark:fill-mute-dark text-mute-light dark:text-mute-dark size-4"
+              class="size-4 fill-mute-light text-mute-light dark:fill-mute-dark dark:text-mute-dark"
             >
               <Fragment set:html={IconEmail} />
             </div>
@@ -48,84 +46,84 @@ https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscat
 
         <section class="space-y-6">
           <SectionTitle title="Social Presence" />
-          <p class="text-mute-light dark:text-mute-dark text-sm">
+          <p class="text-sm text-mute-light dark:text-mute-dark">
             Track my experiments, follow the journey, or just reach out.
           </p>
 
           <ul class="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {
-              SOCIALS.map((SOCIAL) => {
-                const isActive = SOCIAL.status === 'active'
-                const isInactive = SOCIAL.status === 'inactive'
-                return (
-                  <li
-                    class={`group border-border-soft-light flex flex-col gap-1 border-l-2 pl-4 dark:border-border-soft-dark${isInactive ? ' pointer-events-none' : ''}`}
-                  >
-                    <div class="flex items-center gap-2">
-                      <div class="fill-mute-light dark:fill-mute-dark text-mute-light dark:text-mute-dark size-4">
-                        <Fragment set:html={getIcon(SOCIAL.NAME)} />
-                      </div>
-                      {isInactive ? (
-                        <span class="text-mute-light dark:text-mute-dark font-medium lowercase">
-                          {SOCIAL.NAME}
-                        </span>
-                      ) : (
-                        <Link
-                          href={SOCIAL.HREF}
-                          external
-                          class="text-ink-light dark:text-ink-dark font-medium lowercase"
-                        >
-                          {SOCIAL.NAME}
-                        </Link>
-                      )}
-                      {isActive && (
-                        <span class="bg-primary/10 text-primary-soft-light dark:text-primary rounded-full px-2 py-0.5 text-[10px] tracking-wider uppercase">
-                          active
-                        </span>
-                      )}
-                      {isInactive && (
-                        <span class="bg-mute-light/10 text-mute-light dark:bg-mute-dark/10 dark:text-mute-dark rounded-full px-2 py-0.5 text-[10px] tracking-wider uppercase">
-                          inactive
-                        </span>
-                      )}
+            {SOCIALS.map((SOCIAL) => {
+              const isActive = SOCIAL.status === 'active'
+              const isInactive = SOCIAL.status === 'inactive'
+              return (
+                <li
+                  class={`group flex flex-col gap-1 border-l-2 border-border-soft-light pl-4 dark:border-border-soft-dark${isInactive ? 'pointer-events-none' : ''}`}
+                >
+                  <div class="flex items-center gap-2">
+                    <div class="size-4 fill-mute-light text-mute-light dark:fill-mute-dark dark:text-mute-dark">
+                      <Fragment set:html={getIcon(SOCIAL.NAME)} />
                     </div>
-                    <span class="text-mute-light dark:text-mute-dark text-xs">
-                      {SOCIAL.DESCRIPTION}
-                    </span>
-                  </li>
-                )
-              })
-            }
+                    {isInactive ? (
+                      <span class="font-medium text-mute-light lowercase dark:text-mute-dark">
+                        {SOCIAL.NAME}
+                      </span>
+                    ) : (
+                      <Link
+                        href={SOCIAL.HREF}
+                        external
+                        class="font-medium text-ink-light lowercase dark:text-ink-dark"
+                      >
+                        {SOCIAL.NAME}
+                      </Link>
+                    )}
+                    {isActive && (
+                      <span class="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] tracking-wider text-primary-soft-light uppercase dark:text-primary">
+                        active
+                      </span>
+                    )}
+                    {isInactive && (
+                      <span class="rounded-full bg-mute-light/10 px-2 py-0.5 text-[10px] tracking-wider text-mute-light uppercase dark:bg-mute-dark/10 dark:text-mute-dark">
+                        inactive
+                      </span>
+                    )}
+                  </div>
+                  <span class="text-xs text-mute-light dark:text-mute-dark">
+                    {SOCIAL.DESCRIPTION}
+                  </span>
+                </li>
+              )
+            })}
           </ul>
-          <p class="text-mute-light dark:text-mute-dark text-xs">
-            I'm currently optimize for <strong>deep work.</strong> Only via <strong>GitHub</strong> /
-            <strong>Codeberg</strong> for technical collab, or <strong>Telegram</strong> for direct message.
+          <p class="text-xs text-mute-light dark:text-mute-dark">
+            I'm currently optimize for <strong>deep work.</strong> Only via
+            <strong>GitHub</strong> /
+            <strong>Codeberg</strong> for technical collab, or <strong>Telegram</strong> for direct
+            message.
           </p>
         </section>
 
         <section class="space-y-4">
           <SectionTitle title="Support my work" />
-          <p class="text-mute-light dark:text-mute-dark text-sm">
+          <p class="text-sm text-mute-light dark:text-mute-dark">
             If you find my digital garden or open-source projects useful, consider supporting my
             research and maintenance.
           </p>
           <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div class="border-border-light space-y-2 rounded-md border p-4">
+            <div class="space-y-2 rounded-md border border-border-light p-4">
               <span
-                class="text-mute-light dark:text-mute-dark text-xs font-semibold tracking-wider uppercase"
+                class="text-xs font-semibold tracking-wider text-mute-light uppercase dark:text-mute-dark"
                 >Fiat / Traditional</span
               >
               <div class="flex items-center gap-2">
                 <div
-                  class="fill-mute-light dark:fill-mute-dark text-mute-light dark:text-mute-dark size-4"
+                  class="size-4 fill-mute-light text-mute-light dark:fill-mute-dark dark:text-mute-dark"
                 >
                   <Fragment set:html={getIcon('ko-fi')} />
                 </div>
-                <Link href="/kf" external class="text-ink-light dark:text-ink-dark font-medium">
+                <Link href="/kf" external class="font-medium text-ink-light dark:text-ink-dark">
                   Ko-fi
                 </Link>
               </div>
-              <p class="text-mute-light dark:text-mute-dark text-xs">
+              <p class="text-xs text-mute-light dark:text-mute-dark">
                 Fast, 0% platform fee, supports PayPal & Cards.
               </p>
             </div>

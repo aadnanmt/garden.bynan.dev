@@ -1,8 +1,8 @@
 ---
 import type { CollectionEntry } from 'astro:content'
-import { formatDate, readingTime } from '@lib/utils'
 import { PROJECT_STATUS } from '@consts'
 import { IconArrowRight } from '@lib/icon'
+import { formatDate, readingTime } from '@lib/utils'
 
 type Props = {
   entry: CollectionEntry<'blog'> | CollectionEntry<'projects'> | CollectionEntry<'commands'>
@@ -13,7 +13,7 @@ const { entry } = Astro.props
 
 <a
   href={`/${entry.collection}/${entry.slug}`}
-  class="group hover:border-accent/40 dark:hover:border-accent/40 active:border-accent/40 dark:active:border-accent/40 border-border-light relative flex flex-nowrap rounded-md border px-4 py-3.5 pr-10"
+  class="group relative flex flex-nowrap rounded-md border border-border-light px-4 py-3.5 pr-10 hover:border-accent/40 active:border-accent/40 dark:hover:border-accent/40 dark:active:border-accent/40"
 >
   <div class="flex flex-1 flex-col gap-1 truncate">
     <div class="font-semibold">
@@ -22,27 +22,23 @@ const { entry } = Astro.props
     <div class="text-sm">
       {entry.data.description}
     </div>
-    <div class="text-mute-light dark:text-mute-dark flex items-center gap-1.5 text-xs">
+    <div class="flex items-center gap-1.5 text-xs text-mute-light dark:text-mute-dark">
       <span>{readingTime(entry.body)}</span>
-      {
-        entry.collection !== 'commands' && (
-          <>
-            <span aria-hidden="true">&middot;</span>
-            <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>
-          </>
-        )
-      }
-      {
-        entry.collection === 'projects' && (
-          <span class="text-body-light border-border-light rounded-md border px-2 py-0.5 font-mono text-xs">
-            {PROJECT_STATUS[entry.data.status]} {entry.data.status}
-          </span>
-        )
-      }
+      {entry.collection !== 'commands' && (
+        <>
+          <span aria-hidden="true">&middot;</span>
+          <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>
+        </>
+      )}
+      {entry.collection === 'projects' && (
+        <span class="rounded-md border border-border-light px-2 py-0.5 font-mono text-xs text-body-light">
+          {PROJECT_STATUS[entry.data.status]} {entry.data.status}
+        </span>
+      )}
     </div>
   </div>
   <span
-    class="group-hover:stroke-accent dark:group-hover:stroke-accent absolute top-1/2 right-2 size-4 -translate-y-1/2 fill-none stroke-current stroke-2"
+    class="absolute top-1/2 right-2 size-4 -translate-y-1/2 fill-none stroke-current stroke-2 group-hover:stroke-accent dark:group-hover:stroke-accent"
     ><Fragment set:html={IconArrowRight} /></span
   >
 </a>

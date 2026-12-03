@@ -1,8 +1,9 @@
 ---
-import Container from '@components/Container.astro'
-import { SITE, LICENSE } from '@consts'
 import BackToTop from '@components/BackToTop.astro'
+import Container from '@components/Container.astro'
 import Link from '@components/Link.astro'
+import { LICENSE, SITE } from '@consts'
+
 const currentYear = new Date().getFullYear()
 const gitHash = import.meta.env.GIT_HASH
 const repoUrl = SITE.REPO
@@ -20,21 +21,19 @@ const repoUrl = SITE.REPO
       <div class="flex flex-wrap items-center gap-2">
         &copy; {currentYear}
         {SITE.NAME}
-        {
-          gitHash && gitHash !== 'unknown' && (
-            <>
-              <span class="text-mute-light dark:text-mute-dark">|</span>
-              <Link
-                href={`${repoUrl}/commit/${gitHash}`}
-                external
-                underline={false}
-                class="hover:text-accent font-mono"
-              >
-                {gitHash}
-              </Link>
-            </>
-          )
-        }
+        {gitHash && gitHash !== 'unknown' && (
+          <>
+            <span class="text-mute-light dark:text-mute-dark">|</span>
+            <Link
+              href={`${repoUrl}/commit/${gitHash}`}
+              external
+              underline={false}
+              class="font-mono hover:text-accent"
+            >
+              {gitHash}
+            </Link>
+          </>
+        )}
       </div>
 
       <div class="flex flex-wrap items-center gap-2">

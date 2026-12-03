@@ -13,8 +13,9 @@ const bar = `[${hash}${dash}] ${percentage}%`
 ---
 
 <div
-  class="text-primary font-mono text-sm whitespace-pre select-none sm:text-base"
+  role="img"
   aria-label={`Progress: ${percentage}%`}
+  class="font-mono text-sm whitespace-pre text-primary select-none sm:text-base"
 >
   {bar}
 </div>

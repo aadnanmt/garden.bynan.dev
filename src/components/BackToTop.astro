@@ -3,11 +3,12 @@ import { IconArrowLeft } from '@lib/icon'
 ---
 
 <button
+  type="button"
   id="back-to-top"
-  class="group hover:border-accent/40 dark:hover:border-accent/40 border-border-light relative flex w-fit flex-nowrap rounded-md border py-1.5 pr-3 pl-8"
+  class="group relative flex w-fit flex-nowrap rounded-md border border-border-light py-1.5 pr-3 pl-8 hover:border-accent/40 dark:hover:border-accent/40"
 >
   <span
-    class="group-hover:stroke-accent dark:group-hover:stroke-accent absolute top-1/2 left-2 size-4 -translate-y-1/2 rotate-90 fill-none stroke-current stroke-2"
+    class="absolute top-1/2 left-2 size-4 -translate-y-1/2 rotate-90 fill-none stroke-current stroke-2 group-hover:stroke-accent dark:group-hover:stroke-accent"
     ><Fragment set:html={IconArrowLeft} /></span
   >
   <div class="text-sm">Back to top</div>

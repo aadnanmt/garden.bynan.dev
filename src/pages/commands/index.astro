@@ -1,12 +1,12 @@
 ---
 import { getCollection } from 'astro:content'
-import PageLayout from '@layouts/PageLayout.astro'
-import Container from '@components/Container.astro'
 import ArrowCard from '@components/ArrowCard.astro'
-import PageTitle from '@components/PageTitle.astro'
-import PageIntro from '@components/PageIntro.astro'
-import { COMMANDS } from '@consts'
 import BackToPrev from '@components/BackToPrev.astro'
+import Container from '@components/Container.astro'
+import PageIntro from '@components/PageIntro.astro'
+import PageTitle from '@components/PageTitle.astro'
+import { COMMANDS } from '@consts'
+import PageLayout from '@layouts/PageLayout.astro'
 import { filterDraft, sortByTitle } from '@lib/content'
 
 const commands = sortByTitle(filterDraft(await getCollection('commands')))
@@ -20,13 +20,11 @@ const commands = sortByTitle(filterDraft(await getCollection('commands')))
       <PageIntro intro={COMMANDS.INTRO!} />
       <div class="space-y-4">
         <ul class="flex flex-col gap-3">
-          {
-            commands.map((command) => (
-              <li>
-                <ArrowCard entry={command} />
-              </li>
-            ))
-          }
+          {commands.map((command) => (
+            <li>
+              <ArrowCard entry={command} />
+            </li>
+          ))}
         </ul>
       </div>
     </div>

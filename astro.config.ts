@@ -1,9 +1,10 @@
-import { defineConfig, passthroughImageService } from 'astro/config'
 import mdx from '@astrojs/mdx'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
-import { SITE } from './src/consts'
+import type { AstroIntegration } from 'astro'
+import { defineConfig, passthroughImageService } from 'astro/config'
 import { execFileSync } from 'child_process'
+import { SITE } from './src/consts'
 
 // Cloudflare Pages set CF_PAGES=1 during production build
 // Local dev stay static (no adapter needed, faster iteration)
@@ -12,7 +13,8 @@ const isProd = process.env.CF_PAGES === '1'
 // Dynamic import adapter
 // adapter only needed in production
 // Importing static in dev would fail if @astrojs/cloudflare isn't resolvable
-let adapter
+// explicit type keeps the dynamic import from widening to any
+let adapter: AstroIntegration | undefined
 if (isProd) {
   const { default: cloudflare } = await import('@astrojs/cloudflare')
   adapter = cloudflare()

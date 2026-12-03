@@ -1,5 +1,5 @@
-import type { APIRoute } from 'astro'
 import { SITE } from '@consts'
+import type { APIRoute } from 'astro'
 
 export const GET: APIRoute = () => {
   return new Response(

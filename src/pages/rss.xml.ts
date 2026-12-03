@@ -1,8 +1,9 @@
-import rss from '@astrojs/rss'
 import { getCollection } from 'astro:content'
+import rss from '@astrojs/rss'
 import { HOME } from '@consts'
-import { Marked, type Renderer } from 'marked'
 import { getPublishedEntries, sortByDateDesc } from '@lib/content'
+import { Marked, type Renderer } from 'marked'
+
 type Context = {
   site: string
 }

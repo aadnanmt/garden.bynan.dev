@@ -1,14 +1,14 @@
 ---
-import PageLayout from '@layouts/PageLayout.astro'
-import Container from '@components/Container.astro'
 import BackToPrev from '@components/BackToPrev.astro'
-import PageTitle from '@components/PageTitle.astro'
+import Container from '@components/Container.astro'
 import PageIntro from '@components/PageIntro.astro'
-import { FOCUS } from '@consts'
-import YearProgress from '@components/YearProgress.astro'
+import PageTitle from '@components/PageTitle.astro'
 import ProgressBar from '@components/ProgressBar.astro'
-import { MYFOCUS } from '@data/focus'
 import SectionTitle from '@components/SectionTitle.astro'
+import YearProgress from '@components/YearProgress.astro'
+import { FOCUS } from '@consts'
+import { MYFOCUS } from '@data/focus'
+import PageLayout from '@layouts/PageLayout.astro'
 ---
 
 <PageLayout title={FOCUS.TITLE} description={FOCUS.DESCRIPTION}>
@@ -23,21 +23,19 @@ import SectionTitle from '@components/SectionTitle.astro'
       </div>
 
       <div class="space-y-8">
-        {
-          MYFOCUS.map((item) => (
-            <section class="space-y-4">
-              <div class="flex items-center justify-between">
-                <SectionTitle title={item.title} />
-              </div>
-              <ProgressBar percentage={item.percentage} />
-              <p class="text-sm opacity-70">{item.description}</p>
-            </section>
-          ))
-        }
+        {MYFOCUS.map((item) => (
+          <section class="space-y-4">
+            <div class="flex items-center justify-between">
+              <SectionTitle title={item.title} />
+            </div>
+            <ProgressBar percentage={item.percentage} />
+            <p class="text-sm opacity-70">{item.description}</p>
+          </section>
+        ))}
       </div>
 
       <div
-        class="border-border-light text-mute-light dark:text-mute-dark mt-12 border-t pt-8 text-xs italic"
+        class="mt-12 border-t border-border-light pt-8 text-xs text-mute-light italic dark:text-mute-dark"
       >
         Last synced from my brain: {new Date().toLocaleDateString('en-GB')}
       </div>

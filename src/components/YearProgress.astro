@@ -13,28 +13,24 @@ const totalBlocks = 25
     <span class="text-sm font-semibold tracking-widest uppercase opacity-70">
       {now.getFullYear()} Progress
     </span>
-    <span class="text-primary text-sm font-bold">
-      {percent}%
-    </span>
+    <span class="text-sm font-bold text-primary"> {percent}% </span>
   </div>
 
   <div class="flex w-full gap-px sm:gap-4" aria-hidden="true">
-    {
-      [...Array(totalBlocks)].map((_, i) => {
-        const isFilled = i < (percent / 100) * totalBlocks
-        return (
-          <div
-            class={`h-4 flex-1 ${
-              isFilled ? 'bg-primary-light dark:bg-primary' : 'bg-ink-light/10 dark:bg-ink-dark/10'
-            }`}
-          />
-        )
-      })
-    }
+    {[...Array(totalBlocks)].map((_, i) => {
+      const isFilled = i < (percent / 100) * totalBlocks
+      return (
+        <div
+          class={`h-4 flex-1 ${
+            isFilled ? 'bg-primary-light dark:bg-primary' : 'bg-ink-light/10 dark:bg-ink-dark/10'
+          }`}
+        />
+      )
+    })}
   </div>
 
   <div
-    class="text-mute-light dark:text-mute-dark flex justify-between font-mono text-[13px] tracking-tighter uppercase md:text-[14px]"
+    class="flex justify-between font-mono text-[13px] tracking-tighter text-mute-light uppercase md:text-[14px] dark:text-mute-dark"
   >
     <span>Jan 01</span>
     <span>Dec 31</span>

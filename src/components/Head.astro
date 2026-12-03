@@ -4,11 +4,11 @@ import '@fontsource/geist-sans/400.css'
 import '@fontsource/geist-sans/500.css'
 import '@fontsource/geist-sans/600.css'
 import '@fontsource/geist-mono/latin-400.css'
-import geist400 from '@fontsource/geist-sans/files/geist-sans-latin-400-normal.woff2'
 
 import { ClientRouter } from 'astro:transitions'
-import SEO from './SEO.astro'
 import { SITE } from '@consts'
+import geist400 from '@fontsource/geist-sans/files/geist-sans-latin-400-normal.woff2'
+import SEO from './SEO.astro'
 
 interface Props {
   title: string
@@ -21,35 +21,35 @@ const { title, description, image = `${SITE.CDN}/assets/identity/whoami.webp` } 
 ---
 
 <!-- Global Metadata -->
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="theme-color" content="#030303" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<meta name="generator" content={Astro.generator} />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030303">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="generator" content={Astro.generator}>
 
 <!-- Font preloads -->
-<link rel="preload" href={geist400} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={geist400} as="font" type="font/woff2" crossorigin>
 
 <!-- Canonical URL -->
-<link rel="canonical" href={canonicalURL} />
+<link rel="canonical" href={canonicalURL}>
 
 <!-- Theme: runs pre-paint (FOUC prevention), re-runs on ClientRouter SPA nav
      (astro:after-swap), and follows system changes only when no stored pref -->
 <script is:inline>
-  function applyTheme() {
-    const stored = localStorage.getItem('theme')
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    const dark = stored ? stored === 'dark' : prefersDark
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
-    const themeColor = document.querySelector('meta[name="theme-color"]')
-    if (themeColor) themeColor.content = dark ? '#030303' : '#fcfcfc'
-  }
-  applyTheme()
-  window.applyTheme = applyTheme
-  document.addEventListener('astro:after-swap', applyTheme)
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-    if (!localStorage.getItem('theme')) applyTheme()
-  })
+function applyTheme() {
+  const stored = localStorage.getItem('theme')
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+  const dark = stored ? stored === 'dark' : prefersDark
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
+  const themeColor = document.querySelector('meta[name="theme-color"]')
+  if (themeColor) themeColor.content = dark ? '#030303' : '#fcfcfc'
+}
+applyTheme()
+window.applyTheme = applyTheme
+document.addEventListener('astro:after-swap', applyTheme)
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+  if (!localStorage.getItem('theme')) applyTheme()
+})
 </script>
 
 <SEO title={title} description={description} image={image} />
@@ -62,78 +62,82 @@ const { title, description, image = `${SITE.CDN}/assets/identity/whoami.webp` } 
   type="application/rss+xml"
   title={SITE.NAME}
   href={new URL('rss.xml', Astro.site)}
-/>
+>
 
 <script>
-  import type { TransitionBeforeSwapEvent } from 'astro:transitions/client'
-  document.addEventListener('astro:before-swap', (e) =>
-    [
-      ...(e as TransitionBeforeSwapEvent).newDocument.head.querySelectorAll('link[as="font"]'),
-    ].forEach((link) => link.remove()),
-  )
+import type { TransitionBeforeSwapEvent } from 'astro:transitions/client'
+
+document.addEventListener('astro:before-swap', (e) => {
+  const fontLinks = [
+    ...(e as TransitionBeforeSwapEvent).newDocument.head.querySelectorAll('link[as="font"]'),
+  ]
+  fontLinks.forEach((link) => {
+    link.remove()
+  })
+})
 </script>
 
 <script>
-  function init() {
-    onScroll()
+function init() {
+  onScroll()
 
-    const backToTop = document.getElementById('back-to-top')
-    backToTop?.addEventListener('click', (event) => scrollToTop(event))
+  const backToTop = document.getElementById('back-to-top')
+  backToTop?.addEventListener('click', (event) => scrollToTop(event))
 
-    const backToPrev = document.getElementById('back-to-prev')
-    backToPrev?.addEventListener('click', () => window.history.back())
+  const backToPrev = document.getElementById('back-to-prev')
+  backToPrev?.addEventListener('click', () => window.history.back())
 
-    document.addEventListener('scroll', onScroll)
-    initCopyButtons()
-  }
+  document.addEventListener('scroll', onScroll)
+  initCopyButtons()
+}
 
-  function initCopyButtons() {
-    document.querySelectorAll('article pre').forEach((pre) => {
-      if (pre.querySelector('.copy-code')) return
+function initCopyButtons() {
+  document.querySelectorAll('article pre').forEach((pre) => {
+    if (pre.querySelector('.copy-code')) return
 
-      const wrapper = document.createElement('div')
-      wrapper.className = 'copy-wrap'
-      pre.parentNode?.insertBefore(wrapper, pre)
-      wrapper.appendChild(pre)
+    const wrapper = document.createElement('div')
+    wrapper.className = 'copy-wrap'
+    pre.parentNode?.insertBefore(wrapper, pre)
+    wrapper.appendChild(pre)
 
-      const button = document.createElement('button')
-      button.type = 'button'
-      button.className = 'copy-code'
-      button.textContent = 'copy'
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'copy-code'
+    button.textContent = 'copy'
 
-      button.addEventListener('click', async () => {
-        const code = pre.querySelector('code')
-        if (!code) return
-        try {
-          await navigator.clipboard.writeText(code.textContent ?? '')
-          button.textContent = 'copied!'
-          setTimeout(() => (button.textContent = 'copy'), 2000)
-        } catch {
-          button.textContent = 'failed'
-          setTimeout(() => (button.textContent = 'copy'), 2000)
-        }
-      })
-
-      wrapper.appendChild(button)
+    button.addEventListener('click', async () => {
+      const code = pre.querySelector('code')
+      if (!code) return
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '')
+        button.textContent = 'copied!'
+        setTimeout(() => (button.textContent = 'copy'), 2000)
+      } catch {
+        button.textContent = 'failed'
+        setTimeout(() => (button.textContent = 'copy'), 2000)
+      }
     })
-  }
 
-  function onScroll() {
-    if (window.scrollY > 0) {
-      document.documentElement.classList.add('scrolled')
-    } else {
-      document.documentElement.classList.remove('scrolled')
-    }
-  }
+    wrapper.appendChild(button)
+  })
+}
 
-  function scrollToTop(event: Event) {
-    event.preventDefault()
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    })
+function onScroll() {
+  if (window.scrollY > 0) {
+    document.documentElement.classList.add('scrolled')
+  } else {
+    document.documentElement.classList.remove('scrolled')
   }
+}
 
-  document.addEventListener('DOMContentLoaded', () => init())
-  document.addEventListener('astro:after-swap', () => init())
+function scrollToTop(event: Event) {
+  event.preventDefault()
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth',
+  })
+}
+
+document.addEventListener('DOMContentLoaded', () => init())
+document.addEventListener('astro:after-swap', () => init())
 </script>

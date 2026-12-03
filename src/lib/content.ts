@@ -52,7 +52,9 @@ export function groupByYear<T extends { data: { date: Date } }>(entries: T[]): R
     {} as Record<string, T[]>,
   )
 
-  return Object.fromEntries(Object.entries(grouped).sort(([a], [b]) => parseInt(b) - parseInt(a)))
+  return Object.fromEntries(
+    Object.entries(grouped).sort(([a], [b]) => parseInt(b, 10) - parseInt(a, 10)),
+  )
 }
 
 /**
@@ -63,7 +65,8 @@ export function groupByDate<T extends { data: { date: Date } }>(entries: T[]): R
   return entries.reduce(
     (acc, entry) => {
       const key = entry.data.date.toISOString().slice(0, 10)
-      ;(acc[key] ||= []).push(entry)
+      if (!acc[key]) acc[key] = []
+      acc[key].push(entry)
       return acc
     },
     {} as Record<string, T[]>,

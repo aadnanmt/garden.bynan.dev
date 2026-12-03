@@ -1,16 +1,16 @@
 ---
 import { getCollection } from 'astro:content'
-import PageLayout from '@layouts/PageLayout.astro'
-import Container from '@components/Container.astro'
 import BackToPrev from '@components/BackToPrev.astro'
+import Container from '@components/Container.astro'
 import FormattedDate from '@components/FormattedDate.astro'
-import PageTitle from '@components/PageTitle.astro'
-import NowPlaying from '@components/NowPlaying.astro'
-import Mood from '@components/Mood.astro'
-import Weather from '@components/Weather.astro'
-import { gitDate } from '@lib/utils'
-import { NOW } from '@consts'
 import Link from '@components/Link.astro'
+import Mood from '@components/Mood.astro'
+import NowPlaying from '@components/NowPlaying.astro'
+import PageTitle from '@components/PageTitle.astro'
+import Weather from '@components/Weather.astro'
+import { NOW } from '@consts'
+import PageLayout from '@layouts/PageLayout.astro'
+import { gitDate } from '@lib/utils'
 
 const allNowEntries = await getCollection('now')
 const sortedEntries = allNowEntries.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -28,12 +28,12 @@ const lastUpdated = gitDate(`src/content/now/${latestEntry.id}`)
       <BackToPrev href="/explore"> Back to explore </BackToPrev>
       <PageTitle title={NOW.TITLE} />
 
-      <p class="text-mute-light dark:text-mute-dark text-base">
+      <p class="text-base text-mute-light dark:text-mute-dark">
         What's a /now page? Read more about it
         <Link href="https://nownownow.com/about" external>here</Link>.
       </p>
 
-      <div class="text-mute-light dark:text-mute-dark text-sm italic">
+      <div class="text-sm text-mute-light italic dark:text-mute-dark">
         Last synced with Git: <FormattedDate date={lastUpdated || latestEntry.data.date} />
       </div>
 
@@ -47,26 +47,22 @@ const lastUpdated = gitDate(`src/content/now/${latestEntry.id}`)
         <Content />
       </article>
 
-      {
-        history.length > 0 && (
-          <div class="border-border-light space-y-4 border-t pt-10">
-            <h2 class="text-ink-light dark:text-ink-dark text-xl font-semibold">
-              Previous Updates
-            </h2>
-            <ul class="space-y-2">
-              {history.map((entry) => (
-                <li class="text-sm">
-                  <span class="text-mute-light dark:text-mute-dark">
-                    <FormattedDate date={entry.data.date} />
-                  </span>
-                  {' — '}
-                  <span class="italic">{entry.data.description}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )
-      }
+      {history.length > 0 && (
+        <div class="space-y-4 border-t border-border-light pt-10">
+          <h2 class="text-xl font-semibold text-ink-light dark:text-ink-dark">Previous Updates</h2>
+          <ul class="space-y-2">
+            {history.map((entry) => (
+              <li class="text-sm">
+                <span class="text-mute-light dark:text-mute-dark">
+                  <FormattedDate date={entry.data.date} />
+                </span>
+                {' — '}
+                <span class="italic">{entry.data.description}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   </Container>
 </PageLayout>

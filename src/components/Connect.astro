@@ -1,11 +1,11 @@
 ---
-import { SITE, SOCIALS } from '@consts'
 import Link from '@components/Link.astro'
-import { IconEmail, getIcon } from '@lib/icon'
+import { SITE, SOCIALS } from '@consts'
+import { getIcon, IconEmail } from '@lib/icon'
 ---
 
 <section class="space-y-4">
-  <h3 class="text-ink-light dark:text-ink-dark flex items-center gap-2 font-semibold">
+  <h3 class="flex items-center gap-2 font-semibold text-ink-light dark:text-ink-dark">
     Drop a hi!
   </h3>
   <article>
@@ -15,7 +15,7 @@ import { IconEmail, getIcon } from '@lib/icon'
   </article>
   <ul class="flex flex-wrap gap-2">
     <li class="line-clamp-1 flex items-center gap-x-2">
-      <span class="fill-mute-light dark:fill-mute-dark text-mute-light dark:text-mute-dark size-4">
+      <span class="size-4 fill-mute-light text-mute-light dark:fill-mute-dark dark:text-mute-dark">
         <Fragment set:html={IconEmail} />
       </span>
       <Link href={`mailto:${SITE.EMAIL}`} aria-label={`Email ${SITE.NAME} at ${SITE.EMAIL}`}>
@@ -23,18 +23,16 @@ import { IconEmail, getIcon } from '@lib/icon'
       </Link>
       {'/'}
     </li>
-    {
-      SOCIALS.filter((SOCIAL) => SOCIAL.status === 'active').map((SOCIAL) => (
-        <li class="flex items-center gap-x-2 text-nowrap">
-          <span class="fill-mute-light dark:fill-mute-dark text-mute-light dark:text-mute-dark size-4">
-            <Fragment set:html={getIcon(SOCIAL.NAME)} />
-          </span>
-          <Link href={SOCIAL.HREF} external aria-label={`${SITE.NAME} on ${SOCIAL.NAME}`}>
-            {SOCIAL.NAME}
-          </Link>
-          {'/'}
-        </li>
-      ))
-    }
+    {SOCIALS.filter((SOCIAL) => SOCIAL.status === 'active').map((SOCIAL) => (
+      <li class="flex items-center gap-x-2 text-nowrap">
+        <span class="size-4 fill-mute-light text-mute-light dark:fill-mute-dark dark:text-mute-dark">
+          <Fragment set:html={getIcon(SOCIAL.NAME)} />
+        </span>
+        <Link href={SOCIAL.HREF} external aria-label={`${SITE.NAME} on ${SOCIAL.NAME}`}>
+          {SOCIAL.NAME}
+        </Link>
+        {'/'}
+      </li>
+    ))}
   </ul>
 </section>

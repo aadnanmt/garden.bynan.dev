@@ -1,14 +1,14 @@
 ---
 import { getCollection } from 'astro:content'
-import PageLayout from '@layouts/PageLayout.astro'
-import Container from '@components/Container.astro'
-import { dateRange } from '@lib/utils'
-import { WORK } from '@consts'
 import BackToPrev from '@components/BackToPrev.astro'
-import PageTitle from '@components/PageTitle.astro'
+import Container from '@components/Container.astro'
 import PageIntro from '@components/PageIntro.astro'
+import PageTitle from '@components/PageTitle.astro'
 import SectionTitle from '@components/SectionTitle.astro'
+import { WORK } from '@consts'
+import PageLayout from '@layouts/PageLayout.astro'
 import { sortWorkByDateStartDesc } from '@lib/content'
+import { dateRange } from '@lib/utils'
 
 const collection = sortWorkByDateStartDesc(await getCollection('work'))
 
@@ -27,20 +27,18 @@ const work = await Promise.all(
       <PageTitle title={WORK.TITLE} />
       <PageIntro intro={WORK.INTRO!} />
       <ul class="flex flex-col space-y-4">
-        {
-          work.map((entry) => (
-            <li>
-              <div class="text-mute-light dark:text-mute-dark flex items-center gap-2 text-sm">
-                {dateRange(entry.data.dateStart, entry.data.dateEnd)}
-              </div>
-              <SectionTitle title={entry.data.company} />
-              <div class="text-mute-light dark:text-mute-dark text-sm">{entry.data.role}</div>
-              <article>
-                <entry.Content />
-              </article>
-            </li>
-          ))
-        }
+        {work.map((entry) => (
+          <li>
+            <div class="flex items-center gap-2 text-sm text-mute-light dark:text-mute-dark">
+              {dateRange(entry.data.dateStart, entry.data.dateEnd)}
+            </div>
+            <SectionTitle title={entry.data.company} />
+            <div class="text-sm text-mute-light dark:text-mute-dark">{entry.data.role}</div>
+            <article>
+              <entry.Content />
+            </article>
+          </li>
+        ))}
       </ul>
     </div>
   </Container>

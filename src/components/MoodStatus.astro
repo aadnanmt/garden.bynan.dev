@@ -1,13 +1,13 @@
 ---
-import { getMood } from '@lib/imood'
 import { getEmoji } from '@lib/emoji'
+import { getMood } from '@lib/imood'
 
 const { mood } = await getMood()
 if (!mood) return null
 ---
 
 <div
-  class="border-border-light inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium"
+  class="inline-flex items-center gap-1.5 rounded-md border border-border-light px-2.5 py-1 text-xs font-medium"
 >
   <span aria-hidden="true">{getEmoji(mood)}</span>
   <span>{mood}</span>

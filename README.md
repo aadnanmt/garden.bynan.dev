@@ -9,6 +9,7 @@ Live: https://root.nanoolabs.dev
 - Astro 5 + MDX
 - Tailwind CSS 4 (CSS-first via `@theme` tokens)
 - TypeScript (strict)
+- Biome (formatter + linter, replaces ESLint/Prettier/Stylelint)
 - Cloudflare Pages (`server` output in prod, `static` in dev)
 - pnpm 12, node 24
 
@@ -32,9 +33,10 @@ Live: https://root.nanoolabs.dev
 | `pnpm dev` | dev server |
 | `pnpm build` | `astro check && astro build` |
 | `pnpm preview` | preview build |
-| `pnpm lint` | ESLint |
-| `pnpm lint:css` | Stylelint |
-| `pnpm format` | Prettier `--write` |
+| `pnpm lint` | Biome check (lint + format audit) |
+| `pnpm lint:fix` | Biome check `--write` |
+| `pnpm format` | Biome check `--write` (format + safe fixes) |
+| `pnpm format:check` | Biome check, no writes |
 
 ## Cloudflare Pages
 

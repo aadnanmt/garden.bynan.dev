@@ -1,7 +1,7 @@
 {
   "name": "nan",
   "type": "module",
-  "packageManager": "pnpm@12.16.1",
+  "packageManager": "pnpm@12.21.0",
   "scripts": {
     "dev": "astro dev",
     "dev:network": "astro dev --host",
@@ -11,13 +11,11 @@
     "astro": "astro",
     "check": "astro check",
     "prepare": "husky",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "lint:css": "stylelint \"src/**/*.css\"",
-    "lint:css:fix": "stylelint \"src/**/*.css\" --fix",
-    "format": "prettier --cache --write .",
-    "format:check": "prettier --check .",
-    "format:changed": "git diff --name-only --diff-filter=d HEAD -z | xargs -0 -r prettier --cache --write --ignore-unknown",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome check --write .",
+    "format:check": "biome check .",
+    "format:changed": "git diff --name-only --diff-filter=d HEAD -z | xargs -0 -r biome check --write --no-errors-on-unmatched",
     "new": "node scripts/new-content.mjs"
   },
   "dependencies": {
@@ -36,24 +34,13 @@
     "typescript": "^5.9.3"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.9",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.3",
-    "@typescript-eslint/eslint-plugin": "^7.18.0",
-    "@typescript-eslint/parser": "^7.18.0",
-    "eslint": "^8.57.1",
-    "eslint-plugin-astro": "^0.32.0",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.0",
-    "prettier": "^3.9.10",
-    "prettier-plugin-astro": "^0.14.1",
-    "prettier-plugin-tailwindcss": "^0.7.4",
-    "stylelint": "^17.16.0",
-    "stylelint-config-standard": "^40.0.0"
+    "lint-staged": "^17.6.0"
   },
   "lint-staged": {
-    "*": "prettier --ignore-unknown --write --cache",
-    "*.{js,cjs,mjs,ts,astro}": "eslint --fix",
-    "*.css": "stylelint --fix"
+    "*": "biome check --write --no-errors-on-unmatched"
   }
 }

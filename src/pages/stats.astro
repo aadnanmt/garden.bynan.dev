@@ -1,14 +1,14 @@
 ---
 import { getCollection } from 'astro:content'
-import PageLayout from '@layouts/PageLayout.astro'
-import Container from '@components/Container.astro'
 import BackToPrev from '@components/BackToPrev.astro'
-import PageTitle from '@components/PageTitle.astro'
-import PageIntro from '@components/PageIntro.astro'
+import Container from '@components/Container.astro'
 import Link from '@components/Link.astro'
 import NowPlaying from '@components/NowPlaying.astro'
+import PageIntro from '@components/PageIntro.astro'
+import PageTitle from '@components/PageTitle.astro'
 import ProgressBar from '@components/ProgressBar.astro'
 import { STATS } from '@consts'
+import PageLayout from '@layouts/PageLayout.astro'
 
 // Fetch local collection count
 const allBlog = await getCollection('blog', ({ data }) => !data.draft)
@@ -114,67 +114,59 @@ const githubStats = [
         <!-- Garden Metrics Section -->
         <section class="space-y-4">
           <h2
-            class="border-border-light text-ink-light dark:text-ink-dark border-b pb-2 font-semibold"
+            class="border-b border-border-light pb-2 font-semibold text-ink-light dark:text-ink-dark"
           >
             Digital Garden
           </h2>
           <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {
-              gardenStats.map((stat) => (
-                <div class="space-y-1">
-                  <div class="text-mute-light dark:text-mute-dark text-[10px] tracking-wider uppercase">
-                    {stat.name}
-                  </div>
-                  <div class="text-primary font-mono text-2xl font-bold">{stat.count}</div>
+            {gardenStats.map((stat) => (
+              <div class="space-y-1">
+                <div class="text-[10px] tracking-wider text-mute-light uppercase dark:text-mute-dark">
+                  {stat.name}
                 </div>
-              ))
-            }
+                <div class="font-mono text-2xl font-bold text-primary">{stat.count}</div>
+              </div>
+            ))}
           </div>
         </section>
 
         <!-- Activity Section -->
         <section class="space-y-4">
           <h2
-            class="border-border-light text-ink-light dark:text-ink-dark border-b pb-2 font-semibold"
+            class="border-b border-border-light pb-2 font-semibold text-ink-light dark:text-ink-dark"
           >
             GitHub Activity
           </h2>
           <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
-            {
-              githubStats.map((stat) => (
-                <div class="space-y-1">
-                  <div class="text-mute-light dark:text-mute-dark text-sm tracking-wider">
-                    {stat.name}
-                  </div>
-                  <div class="text-primary font-mono text-2xl font-bold">{stat.value}</div>
+            {githubStats.map((stat) => (
+              <div class="space-y-1">
+                <div class="text-sm tracking-wider text-mute-light dark:text-mute-dark">
+                  {stat.name}
                 </div>
-              ))
-            }
+                <div class="font-mono text-2xl font-bold text-primary">{stat.value}</div>
+              </div>
+            ))}
           </div>
         </section>
 
         <!-- Languages Section -->
         <section class="space-y-6">
           <h2
-            class="border-border-light text-ink-light dark:text-ink-dark border-b pb-2 font-semibold"
+            class="border-b border-border-light pb-2 font-semibold text-ink-light dark:text-ink-dark"
           >
             Language Distribution
           </h2>
           <div class="space-y-8">
-            {
-              languages.map((lang: Language) => (
-                <div class="space-y-2">
-                  <div class="flex items-center justify-between">
-                    <h3 class="text-ink-light dark:text-ink-dark text-sm font-medium">
-                      {lang.name}
-                    </h3>
-                  </div>
-                  <ProgressBar percentage={parseFloat(lang.percentage)} />
+            {languages.map((lang: Language) => (
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-sm font-medium text-ink-light dark:text-ink-dark">{lang.name}</h3>
                 </div>
-              ))
-            }
+                <ProgressBar percentage={parseFloat(lang.percentage)} />
+              </div>
+            ))}
           </div>
-          <div class="text-mute-light dark:text-mute-dark text-sm italic">
+          <div class="text-sm text-mute-light italic dark:text-mute-dark">
             {updatedAt && <>Last sync: {new Date(updatedAt).toLocaleDateString('en-GB')} · </>}
             Source:{' '}
             <Link href="https://github.com/aadnanmt/meesync" external>meesync</Link>

@@ -1,12 +1,12 @@
 ---
-import PageLayout from '@layouts/PageLayout.astro'
-import Container from '@components/Container.astro'
 import BackToPrev from '@components/BackToPrev.astro'
-import PageTitle from '@components/PageTitle.astro'
-import PageIntro from '@components/PageIntro.astro'
+import Container from '@components/Container.astro'
 import Link from '@components/Link.astro'
+import PageIntro from '@components/PageIntro.astro'
+import PageTitle from '@components/PageTitle.astro'
 import { KEYS } from '@consts'
 import { KEYS_META } from '@data/keys'
+import PageLayout from '@layouts/PageLayout.astro'
 ---
 
 <PageLayout title={KEYS.TITLE} description={KEYS.DESCRIPTION}>
@@ -22,37 +22,35 @@ import { KEYS_META } from '@data/keys'
         shell.
       </div>
       <div class="space-y-12">
-        {
-          KEYS_META.map((key) => (
-            <section class="space-y-4">
-              <div>
-                <h2 class="border-border-light text-ink-light dark:text-ink-dark border-b pb-2 font-semibold">
-                  {key.title}
-                </h2>
-                <p class="text-mute-light dark:text-mute-dark mt-2 text-sm">{key.desc}</p>
-              </div>
+        {KEYS_META.map((key) => (
+          <section class="space-y-4">
+            <div>
+              <h2 class="border-b border-border-light pb-2 font-semibold text-ink-light dark:text-ink-dark">
+                {key.title}
+              </h2>
+              <p class="mt-2 text-sm text-mute-light dark:text-mute-dark">{key.desc}</p>
+            </div>
 
-              <div class="border-border-light text-ink-light dark:bg-ink-dark/3 dark:text-ink-dark overflow-x-auto rounded-md border p-4 font-mono text-sm">
-                {key.usage}
-              </div>
-              <div class="space-y-1 text-sm">
-                <span class="text-mute-light dark:text-mute-dark text-xs tracking-wider uppercase">
-                  Fingerprint
-                </span>
-                <code class="block font-mono text-xs break-all">{key.fingerprint}</code>
-              </div>
-              <div class="space-y-1 text-sm">
-                <span class="text-mute-light dark:text-mute-dark text-xs tracking-wider uppercase">
-                  Usage
-                </span>
-                <code class="block font-mono text-xs break-all">{key.usage}</code>
-              </div>
-              <Link href={`/keys/${key.type}`} external underline={true} class="text-xs">
-                view raw key
-              </Link>
-            </section>
-          ))
-        }
+            <div class="overflow-x-auto rounded-md border border-border-light p-4 font-mono text-sm text-ink-light dark:bg-ink-dark/3 dark:text-ink-dark">
+              {key.usage}
+            </div>
+            <div class="space-y-1 text-sm">
+              <span class="text-xs tracking-wider text-mute-light uppercase dark:text-mute-dark">
+                Fingerprint
+              </span>
+              <code class="block font-mono text-xs break-all">{key.fingerprint}</code>
+            </div>
+            <div class="space-y-1 text-sm">
+              <span class="text-xs tracking-wider text-mute-light uppercase dark:text-mute-dark">
+                Usage
+              </span>
+              <code class="block font-mono text-xs break-all">{key.usage}</code>
+            </div>
+            <Link href={`/keys/${key.type}`} external underline={true} class="text-xs">
+              view raw key
+            </Link>
+          </section>
+        ))}
       </div>
     </div>
   </Container>
