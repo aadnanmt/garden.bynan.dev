@@ -5,6 +5,7 @@ date: "2026-05-09"
 lang: "en"
 translationKey: "buy-domain-on-hostinger"
 tags: ["web", "hostinger", "domain"]
+draft: true
 ---
 
 Here are my steps to purchase a domain through Hostinger.
