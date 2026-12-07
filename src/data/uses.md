@@ -91,15 +91,15 @@
 - **[Ublock Origin](https://ublockorigin.com/)** :: Open-source ad blocker extension
 
 ## Github Extensions
-- [Github Markdown Preview](https://github.com/yusukebe/gh-markdown-preview) :: preview Markdown looks like GitHub
-- [GH Dash](https://www.gh-dash.dev/) :: A rich terminal UI for GitHub
-- [GH Notify](https://github.com/meiji163/gh-notify) :: GitHub CLI extension to display GitHub notifications
+- **[Github Markdown Preview](https://github.com/yusukebe/gh-markdown-preview)** :: preview Markdown looks like GitHub
+- **[GH Dash](https://www.gh-dash.dev/)** :: A rich terminal UI for GitHub
+- **[GH Notify](https://github.com/meiji163/gh-notify)** :: GitHub CLI extension to display GitHub notifications
 
 ## Communication
 
 - **[Signal](https://signal.org)** :: Secure communication
 - **[Telegram](https://telegram.org)** :: Primary secure communication
-- **[Thunderbird](https://www.thunderbird.net)** :: Desktop email and productivity client
+- **[aerc](https://aerc-mail.org/)** :: a pretty good email client
 
 ## Productivity & Security
 
