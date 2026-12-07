@@ -1,58 +1,67 @@
 ---
-import { SITE } from '@consts'
+import { HOME, SEO, SITE } from '@consts'
 
 interface Props {
-  title: string
-  description: string
+  title?: string
+  description?: string
   image?: string
   type?: 'website' | 'article'
-  publishedTime?: string
-  modifiedTime?: string
-  authors?: string[]
-  section?: string
-  tags?: string[]
+  /** extra schema.org nodes, merged into the WebSite block */
+  jsonLd?: Record<string, unknown>[]
+  noindex?: boolean
 }
 
 const {
   title,
-  description,
-  image = `${SITE.CDN}/assets/identity/whoami.webp`,
+  description = HOME.DESCRIPTION,
+  image = SEO.DEFAULT_OG_IMAGE,
   type = 'website',
-  publishedTime,
-  modifiedTime,
-  authors = [SITE.NAME],
-  section,
-  tags = [],
+  jsonLd = [],
+  noindex = false,
 } = Astro.props
 
+// page title | brand, and brand | tagline when a page has no title of its own
+const fullTitle = title ? `${title} | ${SITE.NAME}` : `${SITE.NAME} | ${HOME.DESCRIPTION}`
+
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
-const imageURL = new URL(image, Astro.url)
+const ogImageURL = new URL(image, Astro.site)
+const home = new URL('/', Astro.site).href
+const og = { width: SEO.OG_WIDTH, height: SEO.OG_HEIGHT }
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.NAME,
+    description: HOME.DESCRIPTION,
+    url: home,
+    inLanguage: SEO.LOCALE,
+    publisher: { '@type': 'Person', name: 'Adnan', url: home },
+  },
+  ...jsonLd.map((node) => ({ '@context': 'https://schema.org', ...node })),
+]
+// escape < so a title from content can never break out of the script tag
+const schemaJson = JSON.stringify(schema).replace(/</g, '\\u003c')
 ---
 
-<!-- Primary Meta Tags -->
-<title>{title}</title>
-<meta name="title" content={title}>
+<title>{fullTitle}</title>
 <meta name="description" content={description}>
+{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalURL} />}
+<link rel="sitemap" href="/sitemap-index.xml">
 
-<!-- Open Graph / Facebook -->
 <meta property="og:type" content={type}>
-<meta property="og:url" content={Astro.url}>
-<meta property="og:title" content={title}>
-<meta property="og:description" content={description}>
-<meta property="og:image" content={imageURL}>
 <meta property="og:site_name" content={SITE.NAME}>
-{publishedTime && <meta property="article:published_time" content={publishedTime} />}
-{modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
-{authors.map((author) => <meta property="article:author" content={author} />)}
-{section && <meta property="article:section" content={section} />}
-{tags.map((tag) => <meta property="article:tag" content={tag} />)}
+<meta property="og:locale" content={SEO.LOCALE}>
+<meta property="og:title" content={fullTitle}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonicalURL}>
+<meta property="og:image" content={ogImageURL}>
+<meta property="og:image:width" content={String(og.width)}>
+<meta property="og:image:height" content={String(og.height)}>
 
-<!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:url" content={Astro.url}>
-<meta property="twitter:title" content={title}>
-<meta property="twitter:description" content={description}>
-<meta property="twitter:image" content={imageURL}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={fullTitle}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={ogImageURL}>
 
-<!-- Canonical URL -->
-<link rel="canonical" href={canonicalURL}>
+<script is:inline type="application/ld+json" set:html={schemaJson} />
