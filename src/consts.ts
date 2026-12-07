@@ -15,9 +15,21 @@ export const LICENSE = {
   URL: 'https://creativecommons.org/licenses/by/4.0/',
 }
 
+/**
+ * SEO defaults. OG_SIZE follows the og spec's recommended 1200x630: default
+ * image ships as .webp on cdn and nothing reads its real dimensions at
+ * build time, so these are declared, not measured
+ */
+export const SEO = {
+  DEFAULT_OG_IMAGE: `${SITE.CDN}/assets/identity/whoami.webp`,
+  OG_WIDTH: 1200,
+  OG_HEIGHT: 630,
+  LOCALE: 'en_US',
+}
+
 export const HOME: Metadata = {
-  TITLE: 'Home',
-  DESCRIPTION: 'Adnan | Programmer && Sains Tech Enthusiast',
+  TITLE: 'NaN',
+  DESCRIPTION: 'Minimalist Dev & Tech Nerd',
 }
 
 export const BLOG: Metadata = {
@@ -113,12 +125,6 @@ export const NOTES: Metadata = {
   INTRO: [
     'Short, unpolish thoughts and context from my days. Not lessons, just random note. Mostly in english, sometimes not.',
   ],
-}
-
-export const GUESTBOOK: Metadata = {
-  TITLE: 'Guestbook',
-  DESCRIPTION: 'Webmention from the indieweb.',
-  INTRO: ['Leave something behind.'],
 }
 
 export const NOW: Metadata = {

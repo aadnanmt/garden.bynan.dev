@@ -28,6 +28,14 @@ export type ExplorePage = {
   group: 'content' | 'live' | 'identity'
 }
 
+export type PlayingTrack = {
+  name: string
+  artist: string
+  image: string
+  nowPlaying: boolean
+  timestamp?: number
+}
+
 export type LastFMTrack = {
   name: string
   artist: string
@@ -38,7 +46,7 @@ export type LastFMTrack = {
 }
 
 export type NowPlayingResponse = {
-  track: LastFMTrack | null
+  track: PlayingTrack | null
   error?: string
 }
 
