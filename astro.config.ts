@@ -86,10 +86,6 @@ export default defineConfig({
     '/th': { destination: 'https://www.threads.com/@aadnanmt', status: 301 },
     '/rss': { destination: '/rss.xml', status: 301 },
     '/key': { destination: '/keys', status: 301 },
-    '/blog/buy-domain-for-nanoolabs-on-hostinger': {
-      destination: '/blog/buy-domain-on-hostinger',
-      status: 301,
-    },
     '/contact': { destination: '/connect', status: 301 },
   },
 })
