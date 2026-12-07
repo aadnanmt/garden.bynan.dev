@@ -65,7 +65,20 @@ const projectStatus = collection === 'projects' ? entry.data.status : undefined
 const hasDemoLinks = hasDemo && !!(entry.data.demoURL || entry.data.repoURL)
 ---
 
-<PageLayout title={entry.data.title} description={entry.data.description} image={ogImage}>
+<PageLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  image={ogImage}
+  jsonLd={[
+    {
+      '@type': 'Article',
+      headline: entry.data.title,
+      description: entry.data.description,
+      datePublished: entry.data.date,
+      ...(lastUpdated && { dateModified: lastUpdated }),
+    },
+  ]}
+>
   <Container>
     <div>
       <BackToPrev href={`/${collection}`}> {' '}Back to {collection}{' '} </BackToPrev>
