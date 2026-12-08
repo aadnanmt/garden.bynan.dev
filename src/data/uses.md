@@ -41,7 +41,7 @@
 - **[Git-crypt](https://github.com/AGWA/git-crypt)** :: Transparent file encryption in Git
 - **[Git-cliff](https://git-cliff.org)** :: Changelog generator
 - **[GitHub CLI](https://cli.github.com)** :: GitHub terminal client
-- **[Stow](https://www.gnu.org/software/stow/)** :: Dotfile management
+- **[cf cli](https://developers.cloudflare.com/cf/)** :: The CLI for the entire Cloudflare API
 - **[Astro](https://astro.build)** :: Web framework for high performance sites
 - **[Hono.js](https://hono.dev)** :: Ultrafast framework for the Edge
 - **[TypeScript](https://www.typescriptlang.org) / JavaScript** :: Main development language
@@ -84,11 +84,10 @@
 
 ## Browser Extensions
 
-> Moving from Firefox to librewolf turn out to be Librewolf by default using Ublock Origin, before in firefoxx Ad Guard for Ad blockers.
-
 - **[Language Reactor](https://www.languagereactor.com/)** :: Learning languages with videos
 - **[KeePassXC-Browser](https://keepassxc.org/download/#browser)** :: Official browser plugin for the KeePassXC
 - **[Ublock Origin](https://ublockorigin.com/)** :: Open-source ad blocker extension
+- **[Web Scrobbler](https://webscrobbler.com/)** :: Scrobble music all around the web
 
 ## Github Extensions
 - **[Github Markdown Preview](https://github.com/yusukebe/gh-markdown-preview)** :: preview Markdown looks like GitHub
@@ -97,7 +96,6 @@
 
 ## Communication
 
-- **[Signal](https://signal.org)** :: Secure communication
 - **[Telegram](https://telegram.org)** :: Primary secure communication
 - **[aerc](https://aerc-mail.org/)** :: a pretty good email client
 
@@ -109,7 +107,7 @@
 - **[Rage](https://github.com/str4d/rage)** :: Modern file encryption CLI (age implementation)
 - **[Rclone](https://rclone.org)** :: Encrypted cloud backup and data redundancy
 - **[Trivy](https://github.com/aquasecurity/trivy)** :: Security vulnerability scanner
-- **[Wireshark](https://www.wireshark.org)** :: Network protocol analyzer
+- **[Wireshark CLI](https://www.wireshark.org)** :: Network protocol analyzer/sniffer
 - **[Wakatime](https://wakatime.com)** :: Time tracking coding
 
 ## Media
