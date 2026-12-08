@@ -38,7 +38,7 @@ export const CREDITS = [
   },
   {
     NAME: 'Zod',
-    DESCRIPTION: 'TypeScript-first schema validation for content collections.',
+    DESCRIPTION: 'Content-collection schemas, re-exported by astro:content.',
     HREF: 'https://zod.dev',
   },
   {
@@ -57,14 +57,9 @@ export const CREDITS = [
     HREF: 'https://github.com/nanoolabs/css',
   },
   {
-    NAME: 'Prettier',
-    DESCRIPTION: 'Keeping the codebase clean and consistently formatted.',
-    HREF: 'https://prettier.io',
-  },
-  {
-    NAME: 'ESLint',
-    DESCRIPTION: 'Static analysis to catch bugs before they ship.',
-    HREF: 'https://eslint.org',
+    NAME: 'Biome',
+    DESCRIPTION: 'One toolchain for formatting, linting and class sorting.',
+    HREF: 'https://biomejs.dev',
   },
   {
     NAME: 'MDX',
