@@ -29,8 +29,6 @@ pnpm-debug.log*
 .stfolder*
 .stversions
 
-# local scripts & docs (tracked via .gitkeep only)
-scripts/
-!scripts/.gitkeep
+# local docs (tracked via .gitkeep only)
 .docs/
 !.docs/.gitkeep
