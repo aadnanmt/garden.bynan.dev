@@ -31,7 +31,7 @@ export interface ExplorePage {
 export interface PlayingTrack {
   name: string
   artist: string
-  image: string
+  image: string | null
   nowPlaying: boolean
   timestamp?: number
 }
@@ -40,7 +40,7 @@ export interface LastFMTrack {
   name: string
   artist: string
   url: string
-  image: string
+  image: string | null
   nowPlaying: boolean
   timestamp?: number
 }
