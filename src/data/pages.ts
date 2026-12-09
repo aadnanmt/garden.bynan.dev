@@ -4,37 +4,37 @@ export const EXPLORE_PAGES: ExplorePage[] = [
   {
     name: 'Commands',
     href: '/commands',
-    desc: 'My personal command wiki and hacks.',
+    desc: 'My personal command wiki',
     group: 'content',
   },
   {
     name: 'Notes',
     href: '/notes',
-    desc: 'Raw thoughts and daily context, unpolished.',
+    desc: 'Short and context from my days',
     group: 'content',
   },
   {
     name: 'Now',
     href: '/now',
-    desc: "What I'm focusing on at this exact moment.",
+    desc: "What I'm focusing on right now.",
     group: 'live',
   },
   {
     name: 'Focus',
     href: '/focus',
-    desc: "What I'm currently working on and its progress.",
+    desc: 'Current focus, Ascii style.',
     group: 'live',
   },
   {
     name: 'Statistics',
     href: '/stats',
-    desc: 'My GitHub activity and language distribution.',
+    desc: 'My digital garden stats and Github activity.',
     group: 'live',
   },
   {
     name: 'Work',
     href: '/work',
-    desc: 'My professional experience and work history.',
+    desc: 'My experience and work history.',
     group: 'content',
   },
   {
@@ -46,7 +46,7 @@ export const EXPLORE_PAGES: ExplorePage[] = [
   {
     name: 'Credits',
     href: '/credits',
-    desc: 'The tools and technologies that power this website.',
+    desc: 'The technologies that power this website.',
     group: 'content',
   },
   {
@@ -79,13 +79,13 @@ export const MAIN_PAGES: ExplorePage[] = [
   {
     name: 'Blog',
     href: '/blog',
-    desc: 'My thoughts, tutorials, and technical articles.',
+    desc: 'A collection of my lessons learned.',
     group: 'content',
   },
   {
     name: 'Projects',
     href: '/projects',
-    desc: "A showcase of things I've built.",
+    desc: 'A collection of my projects.',
     group: 'content',
   },
   {
