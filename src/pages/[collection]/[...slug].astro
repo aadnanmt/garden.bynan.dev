@@ -90,10 +90,8 @@ const hasDemoLinks = hasDemo && !!(entry.data.demoURL || entry.data.repoURL)
             <div class="font-base text-sm">
               <FormattedDate date={entry.data.date} />
             </div>
-            <>
-              &bull;
-              <div class="font-base text-sm">{readingTime(entry.body)}</div>
-            </>
+            &bull;
+            <div class="font-base text-sm">{readingTime(entry.body)}</div>
           </>
         ) : (
           <div class="font-base text-sm">
@@ -122,12 +120,11 @@ const hasDemoLinks = hasDemo && !!(entry.data.demoURL || entry.data.repoURL)
                 {PROJECT_STATUS[projectStatus]} {projectStatus}
               </span>
             )}
-            {entry.data.tags &&
-              entry.data.tags.map((tag) => (
-                <span class="rounded-md border border-border-light px-2 py-0.5 font-mono text-xs text-body-light">
-                  {tag}
-                </span>
-              ))}
+            {entry.data.tags?.map((tag) => (
+              <span class="rounded-md border border-border-light px-2 py-0.5 font-mono text-xs text-body-light">
+                {tag}
+              </span>
+            ))}
           </div>
           {hasDemoLinks && (
             <nav class="flex items-center gap-4">
