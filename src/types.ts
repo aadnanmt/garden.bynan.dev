@@ -1,4 +1,4 @@
-export type Site = {
+export interface Site {
   NAME: string
   EMAIL: string
   URL: string
@@ -8,27 +8,27 @@ export type Site = {
   NUM_PROJECTS_ON_HOMEPAGE: number
 }
 
-export type Metadata = {
+export interface Metadata {
   TITLE: string
   DESCRIPTION: string
   INTRO?: string[]
 }
 
-export type Social = {
+export interface Social {
   NAME: string
   HREF: string
   DESCRIPTION: string
   status: 'active' | 'balanced' | 'inactive'
 }
 
-export type ExplorePage = {
+export interface ExplorePage {
   name: string
   href: string
   desc: string
   group: 'content' | 'live' | 'identity'
 }
 
-export type PlayingTrack = {
+export interface PlayingTrack {
   name: string
   artist: string
   image: string
@@ -36,7 +36,7 @@ export type PlayingTrack = {
   timestamp?: number
 }
 
-export type LastFMTrack = {
+export interface LastFMTrack {
   name: string
   artist: string
   url: string
@@ -45,19 +45,19 @@ export type LastFMTrack = {
   timestamp?: number
 }
 
-export type NowPlayingResponse = {
+export interface NowPlayingResponse {
   track: PlayingTrack | null
   error?: string
 }
 
-export type ImoodResponse = {
+export interface ImoodResponse {
   mood: string | null
   content?: string
   updated?: string
   error?: string
 }
 
-export type WeatherResponse = {
+export interface WeatherResponse {
   temp: number | null
   condition: string | null
   humidity: number | null
