@@ -15,7 +15,7 @@ import { getIcon, IconEmail } from '@lib/icon'
     <div class="space-y-10">
       <BackToPrev href="/explore"> Back to explore </BackToPrev>
       <PageTitle title={CONTACT.TITLE} />
-      {CONTACT.INTRO!.map((paragraph) => (
+      {(CONTACT.INTRO || []).map((paragraph) => (
         <p class="text-md text-mute-light dark:text-mute-dark">{paragraph}</p>
       ))}
       <div>

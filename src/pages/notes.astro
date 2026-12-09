@@ -17,7 +17,7 @@ const grouped = groupByDate(notes)
     <div class="space-y-10">
       <BackToPrev href="/explore"> Back to explore </BackToPrev>
       <PageTitle title={NOTES.TITLE} />
-      <PageIntro intro={NOTES.INTRO!} />
+      <PageIntro intro={NOTES.INTRO} />
       <div>
         {Object.entries(grouped).map(([date, dayNotes]) => (
           <section class="border-b border-border-light py-6 last:border-0">

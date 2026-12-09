@@ -17,7 +17,7 @@ const lastUpdated = gitDate('src/data/about.md')
     <div class="space-y-10">
       <BackToPrev href="/explore"> Back to explore </BackToPrev>
       <PageTitle title={ABOUT.TITLE} />
-      <PageIntro intro={ABOUT.INTRO!} />
+      <PageIntro intro={ABOUT.INTRO} />
       {lastUpdated && (
         <div class="text-sm text-mute-light italic dark:text-mute-dark">
           Last updated: <FormattedDate date={lastUpdated} />

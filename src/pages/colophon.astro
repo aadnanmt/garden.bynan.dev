@@ -17,7 +17,7 @@ const lastUpdated = gitDate('src/data/colophon.md')
     <div class="space-y-10">
       <BackToPrev href="/explore"> Back to explore </BackToPrev>
       <PageTitle title={COLOPHON.TITLE} />
-      <PageIntro intro={COLOPHON.INTRO!} />
+      <PageIntro intro={COLOPHON.INTRO} />
       {lastUpdated && (
         <div class="text-sm text-mute-light italic dark:text-mute-dark">
           Last updated: <FormattedDate date={lastUpdated} />

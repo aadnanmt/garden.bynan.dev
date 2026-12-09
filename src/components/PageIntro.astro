@@ -1,9 +1,9 @@
 ---
 interface Props {
-  intro: string[]
+  intro?: string[]
 }
 
-const { intro } = Astro.props
+const { intro = [] } = Astro.props
 ---
 
 {intro.map((paragraph) => <p class="text-base text-mute-light dark:text-mute-dark">{paragraph}</p>)}
