@@ -1,7 +1,7 @@
 {
   "name": "nan",
   "type": "module",
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.28.0",
   "scripts": {
     "dev": "astro dev",
     "dev:network": "astro dev --host",
