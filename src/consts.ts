@@ -35,9 +35,7 @@ export const HOME: Metadata = {
 export const BLOG: Metadata = {
   TITLE: 'Blog',
   DESCRIPTION: 'A collection of my articles',
-  INTRO: [
-    'A collection of my articles, deep dives, lessons learned, and everything in between on this journey.',
-  ],
+  INTRO: ['A collection of my articles, lessons learned, and journey.'],
 }
 
 export const WORK: Metadata = {
@@ -61,7 +59,9 @@ export const NOTFOUND: Metadata = {
 export const EXPLORE: Metadata = {
   TITLE: 'Explore',
   DESCRIPTION: 'Explore all pages on this site.',
-  INTRO: ['Use the links below to navigate through the different sections of this site.'],
+  INTRO: [
+    'You can use the links below to navigate through the different sections of this site >.<',
+  ],
 }
 
 export const CONTACT: Metadata = {
@@ -73,9 +73,9 @@ export const CONTACT: Metadata = {
 export const STATS: Metadata = {
   TITLE: 'Statistics',
   DESCRIPTION:
-    'Content count in this digital garden, GitHub activity, and language breakdown from my open-source contributions.',
+    'Content count in this digital garden, GitHub activity, and preference language breakdown',
   INTRO: [
-    'Content count in this digital garden, GitHub activity across all repos, and language breakdown from my open-source contributions.',
+    'Content count in this digital garden, GitHub activity, and preference language breakdown',
   ],
 }
 
@@ -89,53 +89,49 @@ export const CREDITS: Metadata = {
 
 export const COLOPHON: Metadata = {
   TITLE: 'Colophon',
-  DESCRIPTION: 'How this site is built: the stack, hosting, design decisions, and standards.',
+  DESCRIPTION: 'How this site is built: the stack, hosting, and standards.',
   INTRO: [
-    'Why this site looks the way it does: what powers it, where it lives, and the decisions behind the design.',
+    'Why this site looks the way it does: what powers it, where it lives, and decisions behind the design.',
   ],
 }
 
 export const KEYS: Metadata = {
   TITLE: 'Public Keys',
   DESCRIPTION: 'Public keys for encryption and signing.',
-  INTRO: [
-    'Public keys for encryption and signing. Fetch each raw key with curl, or view it below.',
-  ],
+  INTRO: ['Public keys for encryption and signing.'],
 }
 
 export const COMMANDS: Metadata = {
   TITLE: 'Commands',
   DESCRIPTION: 'A collection of commands and hacks that I use.',
   INTRO: [
-    "This is my personal command wiki. No fluff, just pure functionality and specific use cases that i've tested myself.",
+    "This is my personal command wiki. Just pure functionality and specific use cases that i've tested myself.",
   ],
 }
 
 export const FOCUS: Metadata = {
   TITLE: 'Focus',
-  DESCRIPTION: 'Current focus and project progress, Ascii style.',
-  INTRO: [
-    "This page shows what I'm currently working or learning on and the progress of each task, sync anytime.",
-  ],
+  DESCRIPTION: 'Current focus, Ascii style.',
+  INTRO: ["This page shows what I'm currently learning on and allocation focus."],
 }
 
 export const NOTES: Metadata = {
   TITLE: 'Notes',
-  DESCRIPTION: 'Raw thoughts and daily context, unpolished.',
+  DESCRIPTION: 'Short and context from my days, unpolished!',
   INTRO: [
-    'Short, unpolish thoughts and context from my days. Not lessons, just random note. Mostly in english, sometimes not.',
+    'Short and context from my days. Not lessons, just my random note. Mostly in english, sometimes not.',
   ],
 }
 
 export const NOW: Metadata = {
   TITLE: 'Now',
-  DESCRIPTION: "What I'm focusing on at this exact moment.",
+  DESCRIPTION: "What I'm focusing on right now.",
 }
 
 export const USES: Metadata = {
   TITLE: 'Uses',
-  DESCRIPTION: 'My daily driver setup, software, and ecosystems.',
-  INTRO: ['My daily driver setup: software, tools, and ecosystems I use every day.'],
+  DESCRIPTION: 'Software, tools, and ecosystems I use every day.',
+  INTRO: ['Software, tools, and ecosystems I use every day.'],
 }
 
 export const ABOUT: Metadata = {
@@ -155,20 +151,20 @@ export const SOCIALS: Social[] = [
   {
     NAME: 'codeberg',
     HREF: '/cb',
-    DESCRIPTION: 'Primary forge and backup for my code and projects.',
+    DESCRIPTION: 'Backup for my code and projects.',
     status: 'active',
   },
   {
     NAME: 'telegram',
     HREF: '/tg',
-    DESCRIPTION: 'Best for a direct and quick technical chat.',
+    DESCRIPTION: 'Best for direct and quick chat.',
     status: 'active',
   },
   // Balanced (used but not primary)
   {
     NAME: 'discord',
     HREF: '/dc',
-    DESCRIPTION: 'Direct chat, mostly for tech talk and gaming.',
+    DESCRIPTION: 'Direct chat too, mostly for tech talk and gaming.',
     status: 'balanced',
   },
   {
@@ -180,7 +176,7 @@ export const SOCIALS: Social[] = [
   {
     NAME: 'ko-fi',
     HREF: '/kf',
-    DESCRIPTION: 'Support my work or buy me a cup of coffee.',
+    DESCRIPTION: 'Support my work and my experiments.',
     status: 'balanced',
   },
   // Inactive
@@ -193,7 +189,7 @@ export const SOCIALS: Social[] = [
   {
     NAME: 'instagram',
     HREF: '/ig',
-    DESCRIPTION: 'Personal bits and visual logs.',
+    DESCRIPTION: 'Personal bits and content .',
     status: 'inactive',
   },
   {
@@ -205,7 +201,7 @@ export const SOCIALS: Social[] = [
   {
     NAME: 'threads',
     HREF: '/th',
-    DESCRIPTION: 'Short-form thoughts and updates.',
+    DESCRIPTION: 'Short-content and updates.',
     status: 'inactive',
   },
 ]
