@@ -49,12 +49,12 @@ export function groupByYear<T extends { data: { date: Date } }>(entries: T[]): R
       acc[year].push(entry)
       return acc
     },
-    {} as Record<string, T[]>,
+    {} as Partial<Record<string, T[]>>,
   )
 
   return Object.fromEntries(
     Object.entries(grouped).sort(([a], [b]) => parseInt(b, 10) - parseInt(a, 10)),
-  )
+  ) as Record<string, T[]>
 }
 
 /**
@@ -69,8 +69,8 @@ export function groupByDate<T extends { data: { date: Date } }>(entries: T[]): R
       acc[key].push(entry)
       return acc
     },
-    {} as Record<string, T[]>,
-  )
+    {} as Partial<Record<string, T[]>>,
+  ) as Record<string, T[]>
 }
 
 /**
