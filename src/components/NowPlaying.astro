@@ -1,6 +1,6 @@
 ---
 import { IconMusic } from '@lib/icon'
-import { getNowPlaying } from '@lib/lastfm'
+import { getNowPlaying } from '@lib/librefm.js'
 import { timeAgo } from '@lib/utils'
 
 const { track, error } = await getNowPlaying()
