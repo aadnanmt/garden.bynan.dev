@@ -1,6 +1,6 @@
 ---
 import { getEmoji } from '@lib/emoji'
-import { getMood } from '@lib/imood'
+import { getMood } from '@lib/imood.js'
 
 const { mood } = await getMood()
 if (!mood) return null
