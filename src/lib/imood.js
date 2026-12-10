@@ -13,7 +13,7 @@ export async function getMood() {
   return fetchWithCache({
     key: 'imood',
     ttl: TTL,
-    timeout: 10000,
+    timeout: 5000,
     getConfig: () => {
       const username = import.meta.env.IMOOD_USERNAME || process.env.IMOOD_USERNAME
       return username ? { username } : null
