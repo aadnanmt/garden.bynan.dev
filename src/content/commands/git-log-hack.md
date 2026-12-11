@@ -23,12 +23,14 @@ _Default output, a bit too much and messy right?_
     - `%an` : take author name.
 3.  `| sort` : throw hasil from git to terminal and sorting alphabet based email address.
 
-_After we filter and sort by email, clean and simple:_
-![Git Log User](https://cdn.bynan.dev/v1/garden/commands/git-log-hack/git-log-user.gif)
 
 ```bash
 git log --format='%ae | %an' | sort
 ```
+
+_After we filter and sort by email, clean and simple:_
+![Git Log User](https://cdn.bynan.dev/v1/garden/commands/git-log-hack/git-log-user.gif)
+
 
 ### Advanced hack for visual history:
 
