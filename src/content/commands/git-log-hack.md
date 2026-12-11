@@ -12,7 +12,7 @@ git log # yap, this basic commands git to saw history commit
 ```
 
 _Default output, a bit too much and messy right?_
-![Git Log Complex](/content/commands/git-log-hack/git-log-complex.png)
+![Git Log Complex](https://cdn.bynan.dev/v1/garden/commands/git-log-hack/git-log-complex.gif)
 
 ### So, break down some command hack for git log:
 
@@ -24,7 +24,7 @@ _Default output, a bit too much and messy right?_
 3.  `| sort` : throw hasil from git to terminal and sorting alphabet based email address.
 
 _After we filter and sort by email, clean and simple:_
-![Git Log User](/content/commands/git-log-hack/git-log-user.png)
+![Git Log User](https://cdn.bynan.dev/v1/garden/commands/git-log-hack/git-log-user.gif)
 
 ```bash
 git log --format='%ae | %an' | sort
@@ -33,16 +33,16 @@ git log --format='%ae | %an' | sort
 ### Advanced hack for visual history:
 
 1.  `git log` : basic commands git to saw history commit.
-2.  `-n 2` : limit output only for the last 2 commits.
+2.  `-n 5` : limit output only for the last 5 commits.
 3.  `--oneline` : condense each commit into a single line (hash + subject).
 4.  `--graph` : draw a text-based graphical representation of the commit history.
 5.  `--all` : show history for all branches, not just the current one.
 
-_Visual graph, now you see all flow branch clearly. whoahhh:_
-![Git Log Graph All](/content/commands/git-log-hack/git-log-graph.png)
-
 ```bash
-git log -n 2 --oneline --graph --all
+git log -n 5 --oneline --graph --all
 ```
+
+_Visual graph, now you see all flow branch clearly. whoahhh:_
+![Git Log Graph All](https://cdn.bynan.dev/v1/garden/commands/git-log-hack/git-log-graph.gif)
 
 currently you know ~ see you again ^\_^

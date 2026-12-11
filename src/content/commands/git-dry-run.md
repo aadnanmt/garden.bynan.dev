@@ -14,29 +14,20 @@ git push --dry-run
 ```
 
 You know what will happen before you push your local commit. Example:
-![Git Push Dry Run](/content/commands/git-dry-run/git-push-dry-run.png)
+![Git Push Dry Run](https://cdn.bynan.dev/v1/garden/commands/git-dry-run/git-push-dry-run.gif)
 
 The dry-run output shows exactly what a real push would transfer, but no objects are sent:
 
-```shell
+```bash
 To https://github.com/aadnanmt/root.nanoolabs.dev.git
-   efe86..b467ead main -> main
+ + 005d4bd...b356074 main -> main (forced update)
+To https://codeberg.org/aadnanmt/root.nanoolabs.dev.git
+ + 005d4bd...b356074 main -> main (forced update)
 ```
 
 Compare with a real push, which actually uploads the objects:
 
-```shell
-$ git push
-Enumerating objects: 9, done.
-Counting objects: 100% (9/9), done.
-Delta compression using up to 4 threads
-Compressing objects: 100% (5/5), done.
-Writing objects: 100% (5/5), 23.00 KiB | 5.00 MiB/s, done.
-Total 5 (delta 4), reused 0 (delta 0), pack-reused 0 (from 0)
-remote: Resolving deltas: 100% (4/4), completed with 4 local objects.
-To https://github.com/aadnanmt/root.nanoolabs.dev.git
-   efe86..b467ead  main -> main
-```
+![Git Push without flag dry run](https://cdn.bynan.dev/v1/garden/commands/git-dry-run/git-push.gif)
 
 The only difference: dry-run stops before transfer. Nothing is sent.
 
@@ -49,9 +40,15 @@ The only difference: dry-run stops before transfer. Nothing is sent.
 
 ```bash
 git fetch --dry-run
-git clean -n   # -n is the dry-run shothand
+git clean -n   # -n is the dry-run shorthand
 git rm -n
 ```
+
+### `git fetch --dry-run`
+
+Preview what `git fetch` would download without actually downloading:
+
+![Git Fetch Dry Run](https://cdn.bynan.dev/v1/garden/commands/git-dry-run/git-fetch-dry-run.gif)
 
 Not every subcommand supportts it. `git merge`, `git rebase`, and `git stash` have no `--dry-run` flag and will error out
 
