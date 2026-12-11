@@ -8,7 +8,7 @@ tags: ["life", "personal", "journal"]
 
 After spending a few months in the professional world through an internship at UIN Malang. Yoo, I finally had to go back to school.
 
-![Last day at UIN](/content/blog/after-uin/last-day-at-UIN.webp)
+![Last day at UIN](https://cdn.bynan.dev/v1/garden/blog/after-uin/last-day-at-UIN.webp)
 <br>
 _Last moment at UIN Malang, 04 June 2026._
 
@@ -31,7 +31,7 @@ There are many things I took away from UIN:
 
 ### Back to School
 
-![Back to school](/content/blog/after-uin/back-to-school.webp)
+![Back to school](https://cdn.bynan.dev/v1/garden/blog/after-uin/back-to-school.webp)
 <br>
 _Fresh start, 11 June 2026._
 

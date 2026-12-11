@@ -5,7 +5,7 @@ export const SITE: Site = {
   EMAIL: 'adnan@nanoolabs.dev',
   URL: 'https://garden.bynan.dev',
   REPO: 'https://github.com/aadnanmt/garden.bynan.dev',
-  CDN: 'https://cdn.nanoolabs.dev',
+  CDN: 'https://cdn.bynan.dev',
   NUM_POSTS_ON_HOMEPAGE: 1,
   NUM_PROJECTS_ON_HOMEPAGE: 1,
 }

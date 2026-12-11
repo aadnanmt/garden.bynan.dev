@@ -18,7 +18,7 @@ Daily driver editor on Arch, runs inside kitty. Same Neovim that anchor my TUI-f
 
 ## Screenshot
 
-<img src="/content/projects/nvim-config/live-neovim.webp" alt="My Neovim Interface" width="800" loading="lazy" />
+<img src="https://cdn.bynan.dev/v1/garden/projects/nvim-config/live-neovim.webp" alt="My Neovim Interface" width="800" loading="lazy" />
 
 ## Why did I build it?
 

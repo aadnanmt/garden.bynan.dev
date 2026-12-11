@@ -15,7 +15,7 @@ Shared Open Graph image presets for **Nanoo Labs sites**, built on [`astro-og-ca
 
 ## Preview OG
 
-<img src="/content/projects/nl-og/preview.png" alt="GitHub profile README with stats" width="800" loading="lazy" />
+<img src="https://cdn.bynan.dev/v1/garden/projects/nl-og/preview.png" alt="GitHub profile README with stats" width="800" loading="lazy" />
 
 > btw this is still output/result from version [0.1.0](https://www.npmjs.com/package/@nlbs/og/v/0.1.0)
 

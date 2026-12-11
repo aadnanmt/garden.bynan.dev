@@ -2,14 +2,14 @@
 title: "Links"
 description: "Personal link-in-bio page with social and quick buttons."
 date: "2026-10-02"
-demoURL: "https://nant.nlbs.workers.dev"
+demoURL: "https://bynan.dev"
 repoURL: "https://github.com/aadnanmt/links"
 tags: ["link-in-bio", "astro", "cloudflare"]
 status: evergreen
 ---
 ## Screenshot
 
-<img src="/content/projects/links/preview.webp" alt="GitHub profile README with stats" width="800" loading="lazy" />
+<img src="https://cdn.bynan.dev/v1/projects/links/preview.webp" alt="GitHub profile README with stats" width="800" loading="lazy" />
 
 ## What is it?
 
