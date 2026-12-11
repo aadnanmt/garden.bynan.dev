@@ -1,8 +1,8 @@
-# root.nanoolabs.dev
+# NaN's digital garden
 
 My personal site and digital garden. Built with Astro 5 and Tailwind CSS 4.
 
-Live: https://root.nanoolabs.dev
+Live: https://garden.bynan.dev
 
 ## Stack
 
