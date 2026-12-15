@@ -68,9 +68,9 @@ document.addEventListener('astro:before-swap', (e) => {
   const fontLinks = [
     ...(e as TransitionBeforeSwapEvent).newDocument.head.querySelectorAll('link[as="font"]'),
   ]
-  fontLinks.forEach((link) => {
+  for (const link of fontLinks) {
     link.remove()
-  })
+  }
 })
 </script>
 
@@ -89,8 +89,8 @@ function init() {
 }
 
 function initCopyButtons() {
-  document.querySelectorAll('article pre').forEach((pre) => {
-    if (pre.querySelector('.copy-code')) return
+  for (const pre of document.querySelectorAll('article pre')) {
+    if (pre.querySelector('.copy-code')) continue
 
     const wrapper = document.createElement('div')
     wrapper.className = 'copy-wrap'
@@ -116,7 +116,7 @@ function initCopyButtons() {
     })
 
     wrapper.appendChild(button)
-  })
+  }
 }
 
 function onScroll() {
