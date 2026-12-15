@@ -1,9 +1,9 @@
+import { execFileSync } from 'node:child_process'
 import mdx from '@astrojs/mdx'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
 import type { AstroIntegration } from 'astro'
 import { defineConfig, passthroughImageService } from 'astro/config'
-import { execFileSync } from 'child_process'
 import { SITE } from './src/consts'
 
 // Cloudflare Pages set CF_PAGES=1 during production build
