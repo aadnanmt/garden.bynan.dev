@@ -1,5 +1,9 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+
+  // respect .gitignore, so dist/ .astro/ .wrangler/ never get lint
+  // note: ignores git status, not git-trackedness; untracked-but-not-ignored
+  // file are still lint
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -17,6 +21,11 @@
     "lineEnding": "lf"
   },
   "javascript": {
+    // `Fragment` is inject by Astro compiler, not declare in source.
+    // without this, `noUndeclaredVariables` error on every <Fragment set:html={...}/>
+    // inside a dynamic position `(.map(), &&)`; 4 hits in Connect/NowPlaying/connect/explore.
+    // array shape (not old Biome 1.x `{name: "readonly"} map)` since Biome 2.6.
+    "globals": ["Fragment"],
     "formatter": {
       "arrowParentheses": "always",
       "bracketSameLine": false,
@@ -43,9 +52,13 @@
     }
   },
   "tailwind": {
+    // where `useTailwindSortedClasses` read token names from.
+    // must point at file that owns design tokens, not a component file
     "stylesheet": "./src/styles/global.css"
   },
   "html": {
+    // full Astro template support: without this, .astro files get format as
+    // plain HTML and expressions get mangled
     "experimentalFullSupportEnabled": true,
     "formatter": {
       "enabled": true
@@ -64,17 +77,49 @@
     "rules": {
       "preset": "recommended",
       "nursery": {
+        // warn + safe fix: keeps class lists sort automatically on `pnpm format`.
+        // warn not error because it's cosmetic, and safe fix means it never rewrite
+        // anything ambiguous
         "useTailwindSortedClasses": {
           "level": "warn",
           "fix": "safe"
         }
       },
-      "style": {
-        "useImportType": "off",
-        "useNodejsImportProtocol": "off"
+      "correctness": {
+        "noUnusedVariables": "error",
+        "noUnusedImports": "error",
+        "noUnusedFunctionParameters": "error",
+        // error (not recommended default of warn): with this repo strict mode
+        // typing, an undeclared var is a bug, not a style nit
+        "noUndeclaredVariables": "error"
       },
       "suspicious": {
+        "noExplicitAny": "error",
+        // off: the only console calls are build-time diagnostics in catch blocks
+        // (stats.astro GitHub fetch), not leftover console.log
+        "noConsole": "off",
+        "noDebugger": "error",
+        "noDoubleEquals": "error",
+        "noVar": "error",
+        // tailwind v4 at-rules (@apply/@theme/@utility/@custom-variant/@variant) are
+        // not standard CSS, so rule fires on every use.
+        // Off, or lint the entire global.css.
         "noUnknownAtRules": "off"
+      },
+      "style": {
+        "useConst": "error",
+        "useImportType": "error",
+        "useExportType": "error",
+        "noNonNullAssertion": "error",
+        // node: prefix require
+        // prod run on Cloudflare workerd where an unprefixed
+        // import resolve to wrong module or nothing
+        "useNodejsImportProtocol": "error"
+      },
+      "complexity": {
+        // warn: forEach is fine in client scripts, for..of is preferred but not blocking
+        "noForEach": "warn",
+        "noUselessCatch": "error"
       }
     }
   },
@@ -84,14 +129,22 @@
       "linter": {
         "rules": {
           "a11y": {
+            // icon-only anchors are wrapped in a labelled span elsewhere; rule
+            // only sees the SVG and can't tell
             "useAnchorContent": "off"
           },
           "correctness": {
+            // Astro frontmatter destructures props it may not use in the template;
+            // that's normal, not dead code
             "noUnusedVariables": "off",
-            "noUnusedImports": "off"
+            "noUnusedImports": "off",
+            "noUnusedFunctionParameters": "off"
           },
           "style": {
-            "useConst": "off"
+            "useConst": "off",
+            // type-only imports in .astro frontmatter are erased by compiler
+            // anyway; rewrite is pure churn
+            "useImportType": "off"
           }
         }
       }
@@ -105,6 +158,8 @@
       "includes": ["**/*.css"],
       "linter": {
         "rules": {
+          // `!` inside @apply in global.css is intentional to beat @nlbs/css upstream
+          // tokens (light-mode --color-text-muted override)
           "complexity": {
             "noImportantStyles": "off"
           }
