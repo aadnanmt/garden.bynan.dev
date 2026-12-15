@@ -1,10 +1,8 @@
 import { defineCollection, z } from 'astro:content'
 import { LICENSE } from '@consts'
 
-/**
- * shared base schema for content collections with title, description, date, draft, tags.
- * collections: blog, projects, commands, notes (partial)
- */
+// shared base schema for content collections with title, description, date, draft, tags.
+// collections: blog, projects, commands, notes (partial)
 const baseContentSchema = z.object({
   title: z.string(),
   description: z.string(),
@@ -13,6 +11,7 @@ const baseContentSchema = z.object({
   tags: z.array(z.string()).optional(),
 })
 
+// collections
 const blog = defineCollection({
   type: 'content',
   schema: baseContentSchema.extend({
