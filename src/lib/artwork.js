@@ -7,7 +7,21 @@
 
 // I choose iTunes Search API bcs  is free, without API key, and stable
 const ITUNES_API = 'https://itunes.apple.com/search'
-const /** @type {readonly number[]} */ ARTWORK_SIZE = [600, 1000]
+
+// `(Remix)`, `[Live]`, `feat. X` change the string, not the song
+const QUALIFIER = /[([][^)\]]*[)\]]|\s+feat\.?\s+.*|\s+featuring\s+.*/gi
+
+// NFKD first so compat forms (ﬁ, …, full-width Ａ) strip to their plain parts
+// https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/normalize#nfkd
+// toLowerCase() must precede the strip: `[^a-z0-9]` has no `i` flag, so
+// uppercase would be deleted rather than lowered
+const norm = (s) =>
+  s
+    .normalize('NFKD')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '')
+
+const key = (s) => norm(String(s).replace(QUALIFIER, ''))
 
 /**
  * fetch artwork from iTunes Search API
@@ -23,7 +37,7 @@ export async function fetchArtwork(artist, track) {
     const params = new URLSearchParams({
       term,
       entity: 'song',
-      limit: '1', // fetch 1 item just let it be light, yepp
+      limit: '10',
       media: 'music',
     })
 
@@ -35,26 +49,31 @@ export async function fetchArtwork(artist, track) {
     if (!response.ok) return null
 
     const data = await response.json()
-    const song = data.results?.[0]
+
+    // first hit is ranked by relevance, often a different song; artist and title
+    // must both match. an empty key means every char was non-ASCII (CJK,
+    // Cyrillic, Greek), and "" would equal "", so refuse instead
+    const artistKey = key(artist)
+    const trackKey = key(track)
+    if (!artistKey || !trackKey) return null
+
+    const song = data.results?.find(
+      (r) => key(r.artistName) === artistKey && key(r.trackName) === trackKey,
+    )
+
+    // diagnoses the next miss without re-instrumenting
+    if (!song) console.error('artwork: no iTunes match', JSON.stringify(term))
 
     if (!song?.artworkUrl100) return null
 
-    // upgrade to large available size
-    for (const size of ARTWORK_SIZE) {
-      const url = song.artworkUrl100.replace(/100x100/, `${size}x${size}`)
-      try {
-        const head = await fetch(url, {
-          method: 'HEAD',
-          signal: AbortSignal.timeout(2000),
-        })
-        if (head.ok) return { url, size, source: 'itunes' }
-      } catch {
-        // to try next size
-      }
+    // no HEAD probe: mzstatic serves the size-swapped URL directly, and probing
+    // only adds latency plus a failure path that degrades to a blurred
+    // 100x100. anchored to $ so a `100x100` elsewhere in the path is not swapped
+    return {
+      url: song.artworkUrl100.replace(/100x100bb(\.[a-z]+)?$/i, '600x600bb$1'),
+      size: 600,
+      source: 'itunes',
     }
-
-    // fallbck to 100x100 if large not available
-    return { url: song.artworkUrl100, size: 100, source: 'itunes' }
   } catch {
     return null
   }
