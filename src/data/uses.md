@@ -1,6 +1,6 @@
 ## System & Environment
 
-- **[Arch Linux](https://archlinux.org)** :: Primary desktop operating system
+- **[Arch Linux](https://archlinux.org)** :: Daily driver OS
 - **[Pacman](https://archlinux.org/packages/core/x86_64/pacman)** :: Package manager
 - **[Paru](https://github.com/Morganamilo/paru)** :: AUR helper
 - **[Flatpak](https://flatpak.org)** :: Universal app distribution
@@ -12,6 +12,7 @@
 - **[Fuzzel](https://codeberg.org/dnkl/fuzzel)** :: Application launcher
 - **[Waybar](https://github.com/Alexays/Waybar)** :: Status bar
 - **[Dunst](https://dunst-project.org)** :: Notification daemon
+- **[Awww](https://codeberg.org/LGFae/awww)** :: Wayland Wallpaper
 - **[Swaylock](https://github.com/swaywm/swaylock)** :: Screen locker
 - **[Swayidle](https://github.com/swaywm/swayidle)** :: Idle daemon
 - **[Brightnessctl](https://github.com/Hummer12007/brightnessctl)** :: Brightness control
@@ -67,6 +68,8 @@
 - **[Tldr](https://tldr.sh)** :: Simplified man pages
 - **[Jq](https://jqlang.github.io/jq/)** :: JSON processor
 - **[Glow](https://github.com/charmbracelet/glow)** :: Markdown renderer
+- **[w3m](https://git.sr.ht/~rkta/w3m)** :: Text-based Web browser
+- **[vhs](https://github.com/charmbracelet/vhs)** :: Tool for recording terminal
 
 ## Data & Infrastructure
 
@@ -97,7 +100,7 @@
 ## Communication
 
 - **[Telegram](https://telegram.org)** :: Primary secure communication
-- **[aerc](https://aerc-mail.org/)** :: a pretty good email client
+- **[aerc](https://aerc-mail.org/)** :: A pretty good email client
 
 ## Productivity & Security
 
