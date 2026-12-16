@@ -9,7 +9,7 @@ status: evergreen
 ---
 ## Screenshot
 
-<img src="https://cdn.bynan.dev/v1/projects/links/preview.webp" alt="GitHub profile README with stats" width="800" loading="lazy" />
+<img src="https://cdn.bynan.dev/v1/garden/projects/links/preview.webp" alt="GitHub profile README with stats" width="800" loading="lazy" />
 
 ## What is it?
 
