@@ -58,7 +58,6 @@ const { Content } = await entry.render()
 const lastUpdated = gitDate(`src/content/${collection}/${entry.id}`)
 const hasDate = collection !== 'commands'
 const useProse = collection === 'commands'
-const bigTitle = collection === 'commands'
 const hasDemo = collection === 'projects'
 const ogImage = `/content/${collection}/${entry.slug}/cover.webp`
 const projectStatus = collection === 'projects' ? entry.data.status : undefined
@@ -107,9 +106,7 @@ const hasDemoLinks = hasDemo && !!(entry.data.demoURL || entry.data.repoURL)
           </>
         )}
       </div>
-      <h1
-        class={`font-semibold text-ink-light dark:text-ink-dark${bigTitle ? 'text-3xl' : 'text-2xl'}`}
-      >
+      <h1 class={`text-2xl font-semibold text-ink-light dark:text-ink-dark`}>
         {entry.data.title}
       </h1>
       {(projectStatus || (entry.data.tags && entry.data.tags.length > 0) || hasDemoLinks) && (
