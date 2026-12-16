@@ -46,8 +46,7 @@ export async function fetchWithCache(options) {
     clearTimeout(timeoutId)
     caches.set(key, { data, timestamp: now })
     return data
-  } catch (error) {
-    console.error(`Error fetching ${key}:`, error)
+  } catch (_error) {
     // update timestamp to throttle retries, serve stale data if available
     caches.set(key, { data: cached?.data ?? emptyResponse, timestamp: now })
     return /** @type {T} */ (cached?.data ?? emptyResponse)
