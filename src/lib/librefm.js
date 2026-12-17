@@ -26,7 +26,7 @@ export async function getNowPlaying() {
       return apiKey && username ? { apiKey, username } : null
     },
     emptyResponse: { track: null, error: 'Missing libre.fm config' },
-    fetcher: async ({ apiKey, username }) => {
+    fetcher: async ({ apiKey, username }, { signal }) => {
       const params = new URLSearchParams({
         method: 'user.getrecenttracks',
         user: username,
@@ -35,8 +35,9 @@ export async function getNowPlaying() {
         limit: '5',
       })
 
+      // the outer timeout bounds this whole fetcher
       const response = await fetch(`https://libre.fm/2.0/?${params.toString()}`, {
-        signal: AbortSignal.timeout(5000),
+        signal,
       })
 
       if (!response.ok) throw new Error(`Libre.fm API error: ${response.statusText}`)

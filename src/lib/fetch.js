@@ -8,7 +8,7 @@
  * @property {number} ttl - millisecond to cache success response
  * @property {() => (Record<string, string> | null)} getConfig - get config from env; return null/undefined if missing
  * @property {T} emptyResponse - build response when config is missing
- * @property {(config: Record<string, string>) => Promise<T>} fetcher - actual fetch + parse logic (called only on cache miss/expire)
+ * @property {(config: Record<string, string>, options: { signal: AbortSignal }) => Promise<T>} fetcher - actual fetch + parse logic (called only on cache miss/expire); the signal aborts when `timeout` elapses
  * @property {number} [timeout=10000] - optional timeout in ms
  */
 
@@ -41,12 +41,16 @@ export async function fetchWithCache(options) {
     const controller = new AbortController()
     const timeoutId = setTimeout(() => controller.abort(), timeout)
 
-    const data = await fetcher(config)
+    const data = await fetcher(config, { signal: controller.signal })
 
     clearTimeout(timeoutId)
     caches.set(key, { data, timestamp: now })
     return data
-  } catch (_error) {
+  } catch (error) {
+    // say why: a silent miss reads the same as an empty success, which is why
+    // these failures looked random
+    console.error(`fetchWithCache: ${key} failed`, error?.cause ?? error)
+
     // update timestamp to throttle retries, serve stale data if available
     caches.set(key, { data: cached?.data ?? emptyResponse, timestamp: now })
     return /** @type {T} */ (cached?.data ?? emptyResponse)

@@ -24,8 +24,10 @@ export async function getWeather() {
       humidity: null,
       feelsLike: null,
     },
-    fetcher: async ({ location }) => {
-      const response = await fetch(`https://wttr.in/${encodeURIComponent(location)}?format=j1`)
+    fetcher: async ({ location }, { signal }) => {
+      const response = await fetch(`https://wttr.in/${encodeURIComponent(location)}?format=j1`, {
+        signal,
+      })
       if (!response.ok) await throwHttpError(response, 'wttr.in')
 
       const data = await response.json()

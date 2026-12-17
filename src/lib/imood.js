@@ -19,8 +19,8 @@ export async function getMood() {
       return username ? { username } : null
     },
     emptyResponse: { mood: null, error: 'Missing imood config' },
-    fetcher: async ({ username }) => {
-      const response = await fetch(`https://www.imood.com/users/${username}.atom`)
+    fetcher: async ({ username }, { signal }) => {
+      const response = await fetch(`https://www.imood.com/users/${username}.atom`, { signal })
       if (!response.ok) await throwHttpError(response, 'imood')
 
       const feed = await response.text()
