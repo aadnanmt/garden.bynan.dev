@@ -1,9 +1,9 @@
 ---
-title: "@nlbs/kaomoji"
+title: "@nanoo-kit/kaomoji"
 description: "Minimalist kaomojis for Nanoo Labs documentation."
 date: "2026-05-15"
-repoURL: "https://github.com/nanoolabs/kaomoji"
-demoURL: "https://www.npmjs.com/package/@nlbs/kaomoji"
+repoURL: "https://github.com/nanoolabs/packages/tree/main/packages/kaomoji#readme"
+demoURL: "https://www.npmjs.com/package/@nanoo-kit/kaomoji"
 category: "nanoo"
 tags: ["typescript", "nanoo", "kaomoji"]
 status: growing
@@ -23,4 +23,4 @@ Yeahh, I asked. "what are kaomoji compatible on website up to **terminal**?". I 
 
 But when i am still search for more information, at first glance I like reference kaomoji `[-_-]`. from these references I tweak to my taste, such as added space `[ -_- ]`, changed eye with `■` (U+25A0) , etc.
 
-> Currently [@nlbs/kaomoji](https://github.com/nanoolabs/kaomoji) still growing, even though already available in npm register
+> Currently [@nanoo-kit/kaomoji](https://github.com/nanoolabs/packages) still growing, even though already available in npm register

@@ -1,9 +1,9 @@
 ---
-title: "@nlbs/css"
+title: "@nanoo-kit/css"
 description: "CSS foundation for the Nanoo Labs ecosystem. Design tokens, resets, and utility components built on LightningCSS"
 date: "2026-06-15"
-repoURL: "https://github.com/nanoolabs/css"
-demoURL: "https://www.npmjs.com/package/@nlbs/css"
+repoURL: "https://github.com/nanoolabs/packages/tree/main/packages/css#readme"
+demoURL: "https://www.npmjs.com/package/@nanoo-kit/css"
 category: "nanoo"
 tags: ["css", "design-tokens", "nanoo"]
 status: evergreen

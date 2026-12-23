@@ -1,9 +1,9 @@
 ---
-title: "@nlbs/og"
+title: "@nanoo-kit/og"
 description: "Open Graph image presets for Nanoo Labs sites"
 date: "2026-10-07"
-repoURL: "https://github.com/nanoolabs/og"
-demoURL: "https://www.npmjs.com/package/@nlbs/og"
+repoURL: "https://github.com/nanoolabs/packages/tree/main/packages/css#readme"
+demoURL: "https://www.npmjs.com/package/@nanoo-kit/og"
 category: "nanoo"
 tags: ["open-graph", "image", "canvas"]
 status: growing
