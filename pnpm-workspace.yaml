@@ -5,6 +5,6 @@ allowBuilds:
   sharp: false
   workerd: true
 minimumReleaseAgeExclude:
-  - "@nlbs/css@1.1.0"
+  - "@nanoo-kit/css@0.1.1"
 overrides:
   style-to-js: 2.0.2

@@ -1,7 +1,7 @@
 {
   "name": "nan",
   "type": "module",
-  "packageManager": "pnpm@12.28.0",
+  "packageManager": "pnpm@12.30.1",
   "scripts": {
     "dev": "astro dev",
     "dev:network": "astro dev --host",
@@ -16,7 +16,7 @@
     "format": "biome check --write .",
     "format:check": "biome check .",
     "format:changed": "git diff --name-only --diff-filter=d HEAD -z | xargs -0 -r biome check --write --no-errors-on-unmatched",
-    "new": "node scripts/new-content.mjs"
+    "new:note": "node scripts/new-note.js"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -26,7 +26,7 @@
     "@astrojs/sitemap": "^3.7.4",
     "@fontsource/geist-mono": "^5.3.0",
     "@fontsource/geist-sans": "^5.3.0",
-    "@nlbs/css": "1.1.0",
+    "@nanoo-kit/css": "^0.1.1",
     "astro": "^5.18.2",
     "clsx": "^2.1.1",
     "marked": "^18.1.2",
