@@ -2,7 +2,7 @@
 import { getEmoji } from '@lib/emoji'
 import { getMood } from '@lib/imood.js'
 
-const { mood, content, updated, error } = await getMood()
+const { mood, content, updated, url, error } = await getMood()
 
 // Silent fail
 if (error || !mood) {
@@ -20,19 +20,24 @@ const updatedText = updated
 
 <div class="flex items-center gap-4 rounded-md border border-border-light p-4">
   <div
-    class="flex h-12 w-12 shrink items-center justify-center rounded-md bg-ink-light/5 text-2xl dark:bg-ink-dark/5"
+    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-ink-light/5 text-2xl dark:bg-ink-dark/5"
   >
     {emoji}
   </div>
   <div class="flex flex-col gap-0.5 overflow-hidden">
     <span
-      class="text-xs font-semibold tracking-widest text-mute-light uppercase dark:text-mute-dark"
+      class="truncate text-xs font-semibold tracking-widest text-mute-light uppercase dark:text-mute-dark"
     >
       Current mood{updatedText}
     </span>
-    <span class="truncate text-sm font-semibold text-ink-light dark:text-ink-dark">
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener"
+      class="truncate text-sm font-semibold text-ink-light underline decoration-black/15 underline-offset-2 transition-colors hover:text-accent-soft-light hover:decoration-black/25 dark:text-ink-dark dark:decoration-primary/30 dark:hover:text-accent dark:hover:decoration-accent/50"
+    >
       {mood}
-    </span>
+    </a>
     {content && (
       <span class="text-xs wrap-break-word text-mute-light dark:text-mute-dark">{content}</span>
     )}

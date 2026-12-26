@@ -15,7 +15,7 @@ const lastPlayed = track.timestamp ? timeAgo(new Date(track.timestamp * 1000)) :
 
 <div class="flex items-center gap-4 rounded-md border border-border-light p-4">
   <div
-    class="relative flex h-12 w-12 shrink items-center justify-center rounded-md bg-ink-light/5 dark:bg-ink-dark/5"
+    class="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-ink-light/5 dark:bg-ink-dark/5"
   >
     {track.image ? (
       <img
@@ -41,9 +41,14 @@ const lastPlayed = track.timestamp ? timeAgo(new Date(track.timestamp * 1000)) :
     >
       {track.nowPlaying ? 'Now Playing' : `Last Played - ${lastPlayed}`}
     </span>
-    <span class="truncate text-sm font-semibold text-ink-light dark:text-ink-dark">
+    <a
+      href={track.url}
+      target="_blank"
+      rel="noopener"
+      class="truncate text-sm font-semibold text-ink-light underline decoration-black/15 underline-offset-2 transition-colors hover:text-accent-soft-light hover:decoration-black/25 dark:text-ink-dark dark:decoration-primary/30 dark:hover:text-accent dark:hover:decoration-accent/50"
+    >
       {track.name}
-    </span>
+    </a>
     <span class="truncate text-xs text-mute-light dark:text-mute-dark">{track.artist}</span>
   </div>
 </div>
