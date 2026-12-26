@@ -89,8 +89,14 @@ const projects = (await getCollection('projects'))
       </section>
 
       <section class="space-y-4">
-        <Mood />
-        <NowPlaying />
+        <div class="flex flex-wrap items-center justify-between gap-y-2">
+          <SectionTitle title="At the moment" class="flex items-center gap-2" />
+          <Link href="/now">More</Link>
+        </div>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <Mood />
+          <NowPlaying />
+        </div>
       </section>
 
       <Connect />

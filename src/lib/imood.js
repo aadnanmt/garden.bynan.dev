@@ -36,7 +36,12 @@ export async function getMood() {
 
       if (!mood) return { mood: null }
 
-      return { mood, content: content?.trim(), updated }
+      return {
+        mood,
+        content: content?.trim(),
+        updated,
+        url: `https://www.imood.com/users/${username}`,
+      }
     },
   })
 }
