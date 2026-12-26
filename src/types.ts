@@ -31,6 +31,7 @@ export interface ExplorePage {
 export interface PlayingTrack {
   name: string
   artist: string
+  url?: string
   image: string | null
   nowPlaying: boolean
   timestamp?: number
@@ -54,6 +55,18 @@ export interface ImoodResponse {
   mood: string | null
   content?: string
   updated?: string
+  url?: string
+  error?: string
+}
+
+export interface StatusCafeStatus {
+  title: string
+  updated: string
+  uri: string
+}
+
+export interface StatusCafeResponse {
+  statuses: StatusCafeStatus[]
   error?: string
 }
 
